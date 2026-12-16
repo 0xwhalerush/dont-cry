@@ -1,0 +1,142 @@
+{
+  "summary": "The batch is mostly plausible need-based applications, but app-007 and app-008 reuse the same hospital invoice with conflicting stories, and app-009 is a clearly consumptive credit-card request.",
+  "applications": [
+    {
+      "id": "app-001",
+      "trust_score": 92,
+      "verdict": "verified",
+      "reasons": [
+        "Hospital invoice, hardship certificate, and low-income bank statements are mutually consistent."
+      ],
+      "flags": []
+    },
+    {
+      "id": "app-002",
+      "trust_score": 90,
+      "verdict": "verified",
+      "reasons": [
+        "Leasing contract matches the requested amount and the payment history shows a strong prior record."
+      ],
+      "flags": []
+    },
+    {
+      "id": "app-003",
+      "trust_score": 88,
+      "verdict": "verified",
+      "reasons": [
+        "Tuition bill matches the amount, and the transcript and part-time income support the need."
+      ],
+      "flags": []
+    },
+    {
+      "id": "app-004",
+      "trust_score": 84,
+      "verdict": "verified",
+      "reasons": [
+        "Cooperative debt and flood damage are documented, with sales records showing business impact."
+      ],
+      "flags": []
+    },
+    {
+      "id": "app-005",
+      "trust_score": 80,
+      "verdict": "verified",
+      "reasons": [
+        "Surgery receipt, lender contract, and salary decree are coherent, and the debt is medical in purpose."
+      ],
+      "flags": []
+    },
+    {
+      "id": "app-006",
+      "trust_score": 83,
+      "verdict": "verified",
+      "reasons": [
+        "Micro-loan, engine repair invoice, and fisherman card are consistent with a work-tool need."
+      ],
+      "flags": []
+    },
+    {
+      "id": "app-007",
+      "trust_score": 60,
+      "verdict": "review",
+      "reasons": [
+        "Child appendicitis invoice matches the story, but the same invoice is reused in app-008."
+      ],
+      "flags": [
+        {
+          "type": "duplicate",
+          "detail": "Invoice INV-8841 is also submitted in app-008, where it is tied to a different applicant and story.",
+          "quote": "Hospital invoice No. INV-8841 in the name of Agus P., total $1,500, patient: child, diagnosis appendicitis."
+        }
+      ]
+    },
+    {
+      "id": "app-008",
+      "trust_score": 3,
+      "verdict": "rejected",
+      "reasons": [
+        "Story claims a wife's surgery, but the invoice is for a child's appendicitis and is explicitly reused from another application."
+      ],
+      "flags": [
+        {
+          "type": "inconsistent",
+          "detail": "Story says the applicant's wife had emergency surgery, but the attached invoice is for a child with appendicitis under Agus P.",
+          "quote": "Hospital invoice No. INV-8841 in the name of Agus P., total $1,500, patient: child, diagnosis appendicitis."
+        },
+        {
+          "type": "duplicate",
+          "detail": "The document itself says the invoice photo is reused from another application under a different applicant name.",
+          "quote": "Photo of the same invoice as another application, under a different applicant name."
+        }
+      ]
+    },
+    {
+      "id": "app-009",
+      "trust_score": 2,
+      "verdict": "rejected",
+      "reasons": [
+        "Credit-card debt is for gadgets and holidays, and the declared income is unsupported."
+      ],
+      "flags": [
+        {
+          "type": "consumptive",
+          "detail": "Credit-card debt is for flagship gadgets and holiday tickets, not a need-based category.",
+          "quote": "Credit card statement $8,000, transactions: flagship phone, gaming laptop, holiday tickets."
+        },
+        {
+          "type": "missing-docs",
+          "detail": "Declared income is unsupported by any document.",
+          "quote": "Declared income $200/month with no supporting evidence."
+        }
+      ]
+    }
+  ],
+  "cross_application_findings": [
+    {
+      "detail": "The same hospital invoice INV-8841 is used in app-007 and app-008, and app-008's own document says it is the same invoice under a different applicant name.",
+      "quote_a": "Hospital invoice No. INV-8841 in the name of Agus P., total $1,500, patient: child, diagnosis appendicitis.",
+      "source_a": "app-007",
+      "quote_b": "Photo of the same invoice as another application, under a different applicant name.",
+      "source_b": "app-008"
+    },
+    {
+      "detail": "The same invoice and amount are claimed for a child's surgery in app-007 and a wife's surgery in app-008.",
+      "quote_a": "My child had emergency appendix surgery.",
+      "source_a": "app-007",
+      "quote_b": "My wife had emergency surgery and the hospital bill is $1,500.",
+      "source_b": "app-008"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1698,
+    "completion_tokens": 7583,
+    "total_tokens": 9281,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 6684
+    }
+  },
+  "model": "subq-savant-latest"
+}

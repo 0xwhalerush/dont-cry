@@ -1,0 +1,1041 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dont Cry — Swipe. Settle. Pay.</title>
+<style>
+  :root{
+    --bg:#070a18; --ink:#f6f8ff; --muted:#98a4c9; --accent:#ffb020; --accent2:#ffcf5c;
+    --good:#2ee6a8; --bad:#ff5d73; --card:#141a33; --line:#26305c;
+  }
+  *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",Inter,sans-serif;color:var(--ink);min-height:100vh;
+    background:
+      radial-gradient(900px 520px at 15% -10%,rgba(88,101,242,.35),transparent 60%),
+      radial-gradient(800px 500px at 90% 0%,rgba(255,176,32,.16),transparent 55%),
+      radial-gradient(700px 600px at 50% 110%,rgba(46,230,168,.12),transparent 60%),
+      var(--bg);
+    overflow-x:hidden;
+  }
+  header{text-align:center;padding:34px 16px 4px}
+  .logo{font-size:52px;font-weight:900;letter-spacing:-2px;line-height:1}
+  .logo span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tag{color:var(--muted);margin-top:8px;font-size:15px}
+  .badge{display:inline-block;margin-top:12px;padding:5px 14px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:12px;background:rgba(20,26,51,.6);backdrop-filter:blur(6px)}
+  .stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:20px 16px 6px}
+  .stat{background:rgba(20,26,51,.72);border:1px solid var(--line);border-radius:18px;padding:12px 20px;text-align:center;min-width:156px;backdrop-filter:blur(8px)}
+  .stat b{display:block;font-size:22px;letter-spacing:-.5px}
+  .stat span{color:var(--muted);font-size:12px}
+  main{display:flex;flex-direction:column;align-items:center;padding:10px 16px 44px}
+  .hint{color:var(--muted);font-size:13px;margin:8px 0 14px}
+  .hint b{color:var(--ink)}
+  /* ---------- swipe deck ---------- */
+  #deck{position:relative;width:min(430px,94vw);height:600px;perspective:1200px}
+  .card{
+    position:absolute;inset:0;border-radius:30px;padding:28px;overflow:hidden;
+    background:linear-gradient(165deg,#1c2550 0%,var(--card) 52%,#10162e 100%);
+    border:1px solid #2e3a6e;box-shadow:0 30px 70px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);
+    display:flex;flex-direction:column;will-change:transform;user-select:none;
+  }
+  .card::before{content:"";position:absolute;inset:-40% -20% auto;height:65%;
+    background:radial-gradient(closest-side,var(--glow,#ffb02055),transparent);pointer-events:none}
+  .card.top{cursor:grab;touch-action:none}
+  .card.top:active{cursor:grabbing}
+  .card.behind1{transform:translateY(16px) scale(.955);filter:brightness(.75)}
+  .card.behind2{transform:translateY(32px) scale(.91);filter:brightness(.55)}
+  .card.fly{transition:transform .45s cubic-bezier(.2,.7,.3,1),opacity .45s}
+  .card.snap{transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+  .stamp{position:absolute;top:30px;padding:7px 18px;border:3.5px solid;border-radius:14px;font-weight:900;
+    font-size:26px;letter-spacing:3px;opacity:0;pointer-events:none;z-index:3;background:rgba(7,10,24,.35)}
+  .stamp.settle{right:24px;color:var(--good);border-color:var(--good);transform:rotate(-13deg)}
+  .stamp.skip{left:24px;color:var(--bad);border-color:var(--bad);transform:rotate(13deg)}
+  .toprow{display:flex;justify-content:space-between;align-items:flex-start;position:relative}
+  .avatar{width:92px;height:92px;border-radius:28px;display:grid;place-items:center;font-size:40px;font-weight:900;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 14px 30px rgba(0,0,0,.35)}
+  .trust{text-align:center}
+  .trust .ring{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:17px;
+    background:conic-gradient(var(--good) calc(var(--p)*1%),#232c52 0)}
+  .trust .ring i{width:50px;height:50px;border-radius:50%;background:#141a33;display:grid;place-items:center;font-style:normal}
+  .trust span{display:block;color:var(--muted);font-size:10.5px;margin-top:5px;letter-spacing:.4px}
+  .name{font-size:34px;font-weight:900;letter-spacing:-1px;margin-top:18px;position:relative}
+  .meta{color:var(--muted);margin:3px 0 14px;font-size:14.5px;position:relative}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;position:relative}
+  .chip{font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;background:rgba(35,44,82,.85);color:#cdd7ff;border:1px solid #2e3a6e}
+  .chip.verified{background:rgba(46,230,168,.14);color:var(--good);border-color:rgba(46,230,168,.35)}
+  .chip.review{background:rgba(255,176,32,.14);color:var(--accent);border-color:rgba(255,176,32,.35)}
+  .story{font-size:16.5px;line-height:1.6;color:#e9eeff;margin-top:16px;position:relative}
+
+  .installments{display:flex;align-items:center;gap:9px;margin-top:20px;position:relative}
+  .installments span{color:var(--muted);font-size:12.5px;font-weight:700;letter-spacing:.4px}
+  .inst{flex:1;background:rgba(255,176,32,.1);border:1.5px solid rgba(255,176,32,.45);color:var(--accent);
+    padding:13px 0;border-radius:16px;font-size:16px}
+  .inst:hover{background:rgba(255,176,32,.22);transform:translateY(-2px)}
+  .card:not(.top) .inst{pointer-events:none}
+  .amount{margin-top:auto;position:relative}
+  .amount .label{color:var(--muted);font-size:12.5px;letter-spacing:.6px;text-transform:uppercase;font-weight:700}
+  .amount .value{font-size:42px;font-weight:900;letter-spacing:-1.5px;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .creditor{color:var(--muted);font-size:13px;margin-top:2px}
+  .bar{height:11px;background:#232c52;border-radius:99px;margin-top:14px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--good),#7cf2c8);transition:width .5s}
+  .barlabel{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:7px}
+  .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--muted);
+    font-size:18px;line-height:1.7;border:1.5px dashed var(--line);border-radius:30px;padding:30px}
+  /* ---------- actions ---------- */
+  .actions{display:flex;gap:16px;margin-top:30px;align-items:center}
+  button{border:0;cursor:pointer;font-weight:800;font-family:inherit;transition:transform .15s,box-shadow .15s}
+  button:hover{transform:translateY(-2px)} button:active{transform:scale(.96)}
+  .round{width:66px;height:66px;border-radius:50%;font-size:26px;background:rgba(20,26,51,.85);border:1px solid var(--line);color:var(--ink);box-shadow:0 14px 30px rgba(0,0,0,.4)}
+  .round.skip:hover{color:var(--bad);border-color:var(--bad)}
+  .round.undo{width:52px;height:52px;font-size:20px;color:var(--muted)}
+  #payBtn{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#231a00;padding:19px 34px;border-radius:999px;
+    font-size:17px;letter-spacing:.3px;box-shadow:0 16px 36px rgba(255,176,32,.38)}
+  .partial{display:flex;gap:8px;margin-top:16px;align-items:center;flex-wrap:wrap;justify-content:center}
+  .partial span{color:var(--muted);font-size:13px}
+  .partial button{background:rgba(26,34,71,.85);color:#cdd7ff;border:1px solid var(--line);padding:9px 16px;border-radius:999px;font-size:13px}
+  .partial button:hover{border-color:var(--accent);color:var(--accent)}
+  .keys{color:#5f6b96;font-size:12px;margin-top:14px}
+  /* ---------- dashboard ---------- */
+  .dash{width:min(1020px,96vw);margin-top:46px}
+  .dash h2{text-align:center;font-size:30px;letter-spacing:-.8px}
+  .dash .sub{text-align:center;color:var(--muted);font-size:13.5px;margin:5px 0 18px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:740px){.cols{grid-template-columns:1fr}#deck{height:580px}}
+  .col{background:rgba(20,26,51,.72);border:1px solid var(--line);border-radius:24px;padding:20px;backdrop-filter:blur(8px)}
+  .col h3{font-size:18px;margin-bottom:8px}
+  .col h3 span{color:var(--muted);font-size:13px;font-weight:600}
+  .row{display:flex;align-items:center;gap:12px;padding:11px 6px;border-bottom:1px solid #1f2850;border-radius:12px}
+  .row:last-child{border-bottom:0}
+  .row.you{background:rgba(255,176,32,.07);border:1px solid rgba(255,176,32,.25)}
+  .row .ava{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:18px;font-weight:900;flex:none}
+  .row .who{flex:1;min-width:0}
+  .row .who b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .who span{color:var(--muted);font-size:12px}
+  .row .amt{text-align:right;flex:none}
+  .row .amt b{display:block;font-size:14.5px;margin-bottom:3px}
+  .pill{font-size:11px;padding:2.5px 9px;border-radius:999px;font-weight:800;white-space:nowrap}
+  .pill.verified{background:rgba(46,230,168,.14);color:var(--good)}
+  .pill.review{background:rgba(255,176,32,.14);color:var(--accent)}
+  .pill.rejected{background:rgba(255,93,115,.14);color:var(--bad)}
+  .pill.settled{background:var(--good);color:#04241a}
+  .pill.tier{background:rgba(255,176,32,.14);color:var(--accent)}
+  .minibar{height:6px;background:#232c52;border-radius:99px;margin-top:7px;overflow:hidden}
+  .minibar i{display:block;height:100%;background:linear-gradient(90deg,var(--good),#7cf2c8);border-radius:99px;transition:width .5s}
+  section.panel{width:min(900px,94vw);background:rgba(20,26,51,.72);border:1px solid var(--line);border-radius:24px;padding:24px;margin-top:26px;backdrop-filter:blur(8px)}
+  section.panel h2{font-size:20px;margin-bottom:10px;letter-spacing:-.4px}
+  section.panel p,section.panel li{color:#cdd7ff;line-height:1.65;font-size:14.5px}
+  section.panel ul{padding-left:19px}
+  section.panel li{margin:5px 0}
+  .rejected{border-color:rgba(255,93,115,.4)}
+  .rejected h2{color:var(--bad)}
+  #celebrate{position:fixed;inset:0;display:none;place-items:center;background:rgba(4,6,16,.85);z-index:20;text-align:center;padding:20px;backdrop-filter:blur(4px)}
+  #celebrate .box{animation:pop .4s cubic-bezier(.2,1.5,.4,1);max-width:520px}
+  #celebrate h2{font-size:72px;font-weight:900;letter-spacing:-2px;color:var(--good)}
+  #celebrate p{color:#e9eeff;margin:12px 0 24px;font-size:18px;line-height:1.6}
+  #celebrate button{background:var(--good);color:#04241a;padding:15px 32px;border-radius:999px;font-size:16px;box-shadow:0 14px 34px rgba(46,230,168,.35)}
+  @keyframes pop{from{transform:scale(.75);opacity:0}}
+  .confetti{position:fixed;top:-12px;width:10px;height:16px;border-radius:3px;z-index:21;animation:fall 2.8s ease-in forwards;pointer-events:none}
+  @keyframes fall{to{transform:translateY(112vh) rotate(720deg);opacity:.15}}
+
+
+  .amountrow{display:flex;align-items:flex-end;justify-content:space-between;gap:14px}
+  .chatfab{flex:none;background:rgba(46,230,168,.14);border:1.5px solid rgba(46,230,168,.5);color:var(--good);
+    padding:13px 22px;border-radius:999px;font-size:14.5px;box-shadow:0 10px 26px rgba(46,230,168,.18)}
+  .chatfab:hover{background:rgba(46,230,168,.25);transform:translateY(-2px)}
+  .card:not(.top) .chatfab{pointer-events:none}
+  /* ---------- chat ---------- */
+  #chatBtn{background:rgba(20,26,51,.85);border:1px solid var(--line);color:var(--ink);padding:19px 24px;border-radius:999px;font-size:15px}
+  #chatBtn:hover{border-color:var(--good);color:var(--good)}
+  #chat{position:fixed;inset:0;display:none;place-items:end center;background:rgba(4,6,16,.7);z-index:30;backdrop-filter:blur(4px)}
+  .sheet{width:min(520px,96vw);height:min(640px,88vh);background:#10162e;border:1px solid var(--line);
+    border-radius:26px 26px 0 0;display:flex;flex-direction:column;overflow:hidden;animation:up .35s cubic-bezier(.2,1.2,.4,1)}
+  @keyframes up{from{transform:translateY(60px);opacity:0}}
+  .sheet header{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid #1f2850;text-align:left}
+  .sheet header .ava{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-weight:900;font-size:18px;flex:none}
+  .sheet header b{display:block;font-size:16px}
+  .sheet header span{color:var(--muted);font-size:12px}
+  .sheet header button{margin-left:auto;background:none;color:var(--muted);font-size:22px}
+  .safety{padding:10px 18px;background:rgba(46,230,168,.08);color:#a7f3d8;font-size:12px;line-height:1.55;border-bottom:1px solid #1f2850}
+  #msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:9px}
+  .m{max-width:80%;padding:10px 14px;border-radius:18px;font-size:14px;line-height:1.5}
+  .m.me{align-self:flex-end;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#231a00;border-bottom-right-radius:6px}
+  .m.them{align-self:flex-start;background:#1c2550;color:#e9eeff;border-bottom-left-radius:6px}
+  .m.sys{align-self:center;background:rgba(255,93,115,.12);color:#ffb3bf;font-size:12px;text-align:center}
+  .quick{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 10px}
+  .quick button{background:#1a2247;color:#cdd7ff;border:1px solid var(--line);padding:8px 13px;border-radius:999px;font-size:12.5px}
+  .quick button:hover{border-color:var(--accent);color:var(--accent)}
+  .composer{display:flex;gap:10px;padding:12px 16px 18px;border-top:1px solid #1f2850}
+  .composer input{flex:1;background:#1a2247;border:1px solid var(--line);border-radius:999px;padding:13px 18px;color:var(--ink);font-size:14px;outline:none;font-family:inherit}
+  .composer input:focus{border-color:var(--accent)}
+  .composer button{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#231a00;padding:0 24px;border-radius:999px;font-size:14px}
+
+  .joinrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .join{padding:14px 26px;border-radius:999px;font-size:15px}
+  .join.rich{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#231a00;box-shadow:0 12px 30px rgba(255,176,32,.35)}
+  .join.debt{background:rgba(46,230,168,.13);border:1.5px solid rgba(46,230,168,.5);color:var(--good)}
+  #xpay{position:fixed;inset:0;display:none;place-items:end center;background:rgba(4,6,16,.7);z-index:31;backdrop-filter:blur(4px)}
+  #join{position:fixed;inset:0;display:none;place-items:end center;background:rgba(4,6,16,.7);z-index:30;backdrop-filter:blur(4px)}
+  .form{padding:20px;overflow-y:auto}
+  .form h3{font-size:20px;margin-bottom:4px}
+  .form p{color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:14px}
+  .form label{display:block;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.4px;margin:12px 0 6px}
+  .form input,.form select,.form textarea{width:100%;background:#1a2247;border:1px solid var(--line);border-radius:14px;
+    padding:13px 16px;color:var(--ink);font-size:14px;outline:none;font-family:inherit}
+  .form input:focus,.form select:focus,.form textarea:focus{border-color:var(--accent)}
+  .form .submit{width:100%;margin-top:18px;padding:16px;border-radius:999px;font-size:15px;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));color:#231a00}
+  .steps{display:flex;gap:8px;margin:14px 0 4px}
+  .steps div{flex:1;background:#1a2247;border:1px solid var(--line);border-radius:14px;padding:10px;font-size:11.5px;color:#cdd7ff;line-height:1.5}
+  .steps b{display:block;color:var(--accent);font-size:13px;margin-bottom:2px}
+
+  .modetoggle{position:fixed;top:14px;right:14px;z-index:25;display:inline-flex;background:rgba(20,27,58,.92);
+    border:1px solid var(--line);border-radius:999px;padding:3px;backdrop-filter:blur(6px);box-shadow:0 10px 28px rgba(0,0,0,.35)}
+  .modetoggle button{padding:6px 14px;border-radius:999px;background:none;color:var(--muted);font-size:12px}
+  .modetoggle button.active{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#231a00}
+  .modetoggle button.active.real{background:linear-gradient(90deg,#2ee6a8,#38bdf8);color:#04241a}
+  .emptyreal{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    text-align:center;padding:36px;background:linear-gradient(160deg,#151d40,#0e1430);border:1.5px dashed #2c3870;border-radius:28px;color:var(--muted);line-height:1.7}
+  .emptyreal b{color:var(--ink);font-size:22px}
+  .list{max-height:520px;overflow-y:auto;padding-right:4px}
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:6px 16px 38px;line-height:1.8}
+  #failToast{position:fixed;top:22px;left:50%;transform:translate(-50%,-16px);z-index:99;
+    background:linear-gradient(90deg,#fb7185,#f43f5e);color:#fff;font-weight:900;font-size:17px;
+    padding:15px 30px;border-radius:999px;box-shadow:0 16px 40px rgba(244,63,94,.45);
+    opacity:0;pointer-events:none;transition:all .25s;letter-spacing:.2px;text-align:center}
+  #failToast.show{opacity:1;transform:translate(-50%,0)}
+  .composer .photoBtn{background:#1a2247;border:1px solid var(--line);color:var(--ink);padding:0 16px;font-weight:800}
+  .m img{max-width:230px;width:100%;border-radius:14px;display:block}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Dont <span>Cry</span></div>
+  <div class="tag">Swipe. Settle. Pay. — pay off a stranger's debt, straight to their creditor.</div>
+  <span class="badge" id="modeBadge">DEMO MODE · fictional data · no real money moves · all amounts in USD</span>
+  <div id="failToast">Failed: insufficient balance</div>
+<div class="modetoggle">
+    <button id="modeDemo" class="active" onclick="setMode('demo')">Demo</button>
+    <button id="modeReal" onclick="setMode('real')">Real</button>
+  </div>
+  <p id="joinHint" style="color:var(--muted);font-size:14px;margin-top:16px">Join as a Richman to unlock your donor balance, or apply as a Debtman.</p>
+  <div class="joinrow" id="joinRow">
+    <button class="join rich" onclick="openJoin('rich')">Join as Richman</button>
+    <button class="join debt" onclick="openJoin('debt')">Apply as Debtman</button>
+  </div>
+  <p id="loggedInAs" style="display:none;color:var(--good);font-weight:800;font-size:15px;margin-top:16px"></p>
+</header>
+
+<div class="stats" id="stats" style="display:none">
+  <div class="stat"><b id="balance">$5,000</b><span>your donor balance (demo)</span></div>
+  <div class="stat"><b id="paidCount">0</b><span>debts settled this session</span></div>
+  <div class="stat"><b id="paidAmount">$0</b><span>total debt erased</span></div>
+</div>
+
+<section class="panel" id="debtDash" style="display:none;margin-top:18px">
+  <h2 id="debtDashTitle">Debtman dashboard</h2>
+  <div class="sub" id="debtDashSub">Your account, your card, your progress to freedom.</div>
+  <div class="stats" style="display:flex;margin-top:16px">
+    <div class="stat"><b id="ddTotal">$0</b><span>total debt</span></div>
+    <div class="stat"><b id="ddReceived">$0</b><span>received from Richmen</span></div>
+    <div class="stat"><b id="ddRemaining">$0</b><span>remaining</span></div>
+    <div class="stat"><b id="ddDonors">0</b><span>donations received</span></div>
+  </div>
+  <div class="bar" style="margin-top:16px"><i id="ddBar" style="width:0%"></i></div>
+  <div class="sub" id="ddStatus" style="margin-top:10px"></div>
+  <div id="ddList" class="list" style="margin-top:14px"></div>
+  <h3 style="margin-top:22px">Chat inbox <span style="color:var(--muted);font-weight:600">· answer every Richman who asks about your card</span></h3>
+  <div id="inboxList" class="list" style="margin-top:10px"></div>
+  <div id="threadBox" style="display:none;margin-top:14px">
+    <div class="sub" id="threadTitle" style="font-weight:800;color:var(--text)"></div>
+    <div id="threadMsgs" style="display:flex;flex-direction:column;gap:8px;margin-top:10px;max-height:300px;overflow:auto"></div>
+    <div class="composer" style="margin-top:10px">
+      <button class="photoBtn" type="button" onclick="document.getElementById('threadPhoto').click()">Photo</button>
+      <input id="threadPhoto" type="file" accept="image/*" style="display:none" onchange="sendPhoto(this,'debt')">
+      <input id="threadInput" placeholder="Reply to this Richman..." maxlength="300">
+      <button onclick="sendReply()">Send</button>
+    </div>
+  </div>
+  <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+    <button class="join rich" onclick="viewMyCard()">View my card in deck</button>
+    <button class="join debt" onclick="withdrawCard()">Withdraw my card</button>
+  </div>
+</section>
+
+<main>
+  <div class="hint">Drag the card, or use the buttons. <b>Right = settle the debt.</b> Left = skip.</div>
+  <div id="deck"></div>
+  <div class="actions">
+    <button class="round undo" id="undoBtn" title="Undo">↩</button>
+    <button class="round skip" id="skipBtn" title="Skip">✕</button>
+    <button id="payBtn">SETTLE THIS DEBT</button>
+  </div>
+  <div class="keys">Keyboard: ← skip · → settle · Z undo</div>
+
+  <div class="dash">
+    <h2>Dashboard</h2>
+    <div class="sub">Two sides, one mission: people with more set free people in debt.</div>
+    <div class="cols">
+      <div class="col">
+        <h3>Richmen <span>· the ones who set people free</span></h3>
+        <div id="richList" class="list"></div>
+      </div>
+      <div class="col">
+        <h3>People in Debt <span>· waiting to be set free</span></h3>
+        <div id="debtList" class="list"></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="panel" id="verifyPanel">
+    <h2>Savant verification</h2>
+    <p id="verifySummary">Loading verification results…</p>
+    <ul id="verifyFindings"></ul>
+  </section>
+
+  <section class="panel rejected" id="rejectedPanel" style="display:none">
+    <h2>Rejected before listing</h2>
+    <ul id="rejectedList"></ul>
+  </section>
+
+  <section class="panel">
+    <h2>How Dont Cry works</h2>
+    <ul>
+      <li>People in debt apply with their story and documents. They may stay anonymous, and stories are shown with respect.</li>
+      <li><b>SubQ Savant reads every application at once</b> in a single 4-million-token context: it catches the same invoice submitted twice, stories that contradict their own documents, and farmer patterns. Only verified profiles reach the deck.</li>
+      <li>Donors swipe. Swipe right to pay. Money never touches the Debtman — it goes directly to the creditor (hospital, university, cooperative, leasing company) so the debt is truly gone.</li>
+      <li>Every settlement is a shareable moment. One swipe, one person debt-free.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  Dont Cry — a demo for Subquadratic's Contextmaxxing Competition · #BuiltWithSavant<br>
+  All profiles are fictional. A real launch needs identity verification, fundraising permits, and a licensed payment partner.
+</footer>
+
+
+<div id="chat"><div class="sheet">
+  <header>
+    <div class="ava" id="chatAva">?</div>
+    <div><b id="chatName">Chat</b><span id="chatMeta"></span></div>
+    <button onclick="closeChat()" aria-label="Close">✕</button>
+  </header>
+  <div class="safety">Guarded chat. Ask anything about the debt. No phone numbers, links, or off-platform payments — Savant monitors this chat for farmer patterns, and payment only happens through Dont Cry, directly to the creditor.</div>
+  <div id="msgs"></div>
+  <div class="quick" id="quick"></div>
+  <div class="composer">
+    <button class="photoBtn" type="button" onclick="document.getElementById('chatPhoto').click()">Photo</button>
+    <input id="chatPhoto" type="file" accept="image/*" style="display:none" onchange="sendPhoto(this,'rich')">
+    <input id="chatInput" placeholder="Ask before you settle…" maxlength="300">
+    <button id="sendBtn">Send</button>
+  </div>
+</div></div>
+
+
+<div id="join"><div class="sheet">
+  <header>
+    <div class="ava" id="joinAva">DC</div>
+    <div><b id="joinTitle">Join</b><span id="joinMeta"></span></div>
+    <button onclick="closeJoin()" aria-label="Close">✕</button>
+  </header>
+  <div class="form" id="joinForm"></div>
+</div></div>
+
+
+<div id="xpay"><div class="sheet">
+  <header>
+    <div class="ava" style="background:#000;color:#fff;border:1px solid var(--line)">X</div>
+    <div><b>Pay with X Money</b><span id="xpayMeta"></span></div>
+    <button onclick="closeXPay()" aria-label="Close">✕</button>
+  </header>
+  <div class="form">
+    <div class="steps">
+      <div><b>Direct</b>Sent straight to the Debtman's X Money handle. Fast, but no hold if something is wrong.</div>
+      <div><b>Pool (recommended)</b>Held in the Dont Cry pool first, released after verification. Safer for everyone.</div>
+    </div>
+    <label>ROUTE</label>
+    <select id="xRoute">
+      <option value="pool" selected>Dont Cry pool first (recommended)</option>
+      <option value="direct">Direct to Debtman X Money</option>
+    </select>
+    <p id="xpayNote" style="margin-top:14px"></p>
+    <button class="submit" onclick="confirmXPay()">Confirm X Money payment</button>
+    <div style="display:flex;gap:10px;margin-top:12px">
+      <a id="xOpenProfile" href="https://money.x.com/en" target="_blank" rel="noopener"
+         style="flex:1;text-align:center;padding:14px;border-radius:999px;background:#000;color:#fff;border:1px solid var(--line);font-weight:800;text-decoration:none">Open on X</a>
+      <button onclick="copyXPay()" style="flex:1;padding:14px;border-radius:999px;background:#1a2247;color:#cdd7ff;border:1px solid var(--line)">Copy payment details</button>
+    </div>
+    <p style="margin-top:12px">X Money is currently US-residents only and has no third-party escrow API, so this sheet records the payment instruction. In production the Richman confirms inside X, and Dont Cry matches the receipt before releasing pool funds.</p>
+  </div>
+</div></div>
+
+<div id="celebrate"><div class="box">
+  <h2>SETTLED</h2>
+  <p id="celebrateText"></p>
+  <button onclick="document.getElementById('celebrate').style.display='none'">Keep swiping</button>
+</div></div>
+
+<script>
+const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+let poolBalance = 0, myXHandle = '';
+const wallets = { demo: { balance: 0, joined: false }, real: { balance: 0, joined: false } };
+let myDebtId = null, myDonations = [], inbox = [], openThread = -1;
+let apps = [], allApps = [], realApps = [], verdicts = {}, idx = 0, balance = 0, mode = 'demo', joinedRich = false, paidCount = 0, paidAmount = 0, history = [];
+let donors = [
+  { name:'You (demo)', initials:'YO', color:'#ffb020', donated:0, freed:0, you:true },
+  { name:'Anonymous Giver', initials:'AG', color:'#2ee6a8', donated:14800, freed:11 },
+  { name:'Crypto Whale', initials:'CW', color:'#a78bfa', donated:9650, freed:7 },
+  { name:'Maya R.', initials:'MR', color:'#fb7185', donated:6120, freed:5 },
+  { name:'Anonymous #4821', initials:'A4', color:'#38bdf8', donated:3890, freed:3 },
+  { name:'Old Hartono', initials:'OH', color:'#f59e0b', donated:2740, freed:2 },
+];
+
+async function load() {
+  const data = await (await fetch('/beta.json')).json();
+  apps = data.applications;
+  allApps = data.applications;
+  if (data.richmen) donors = [donors[0], ...data.richmen];
+  try {
+    const v = data.verification || await (await fetch('/verification.json')).json();
+    for (const a of v.applications) verdicts[a.id] = a;
+    document.getElementById('verifySummary').textContent =
+      (v.summary || '') + (v.usage ? ` (Savant: ${v.usage.prompt_tokens.toLocaleString('en-US')} prompt tokens, one request, model ${v.model || 'subq-savant-latest'})` : '');
+    const ul = document.getElementById('verifyFindings');
+    for (const f of v.cross_application_findings || []) {
+      const li = document.createElement('li');
+      li.textContent = f.detail;
+      ul.appendChild(li);
+    }
+    const rejected = allApps.filter(a => verdicts[a.id]?.verdict === 'rejected');
+    if (rejected.length) {
+      document.getElementById('rejectedPanel').style.display = '';
+      const rl = document.getElementById('rejectedList');
+      for (const a of rejected) {
+        const li = document.createElement('li');
+        li.textContent = `${a.name} (${a.city}) — trust score ${verdicts[a.id].trust_score}/100. ${(verdicts[a.id].reasons || []).join(' ')}`;
+        rl.appendChild(li);
+      }
+    }
+    apps = apps.filter(a => verdicts[a.id]?.verdict !== 'rejected');
+  } catch {
+    document.getElementById('verifySummary').textContent =
+      'No verification results yet. Run: npm run verify (needs SUBQ_API_KEY in .env).';
+  }
+  restoreState();
+  render();
+}
+
+const remaining = a => Math.max(0, a.amount_usd - a.funded_usd);
+const deckApps = () => mode === 'real' ? realApps : apps;
+const currentApp = () => deckApps()[idx];
+
+function tier(d) {
+  if (d.donated >= 10000) return 'Whale';
+  if (d.donated >= 5000) return 'Diamond';
+  if (d.donated >= 1000) return 'Gold';
+  if (d.donated > 0) return 'Donor';
+  return 'New';
+}
+
+function renderDashboard() {
+  const rich = (mode === 'real' ? donors.filter(d => d.you && joinedRich) : [...donors]).sort((a, b) => b.donated - a.donated);
+  if (mode === 'real' && !rich.length)
+    document.getElementById('richList').innerHTML = '<div class="row"><div class="who"><b>No Richmen yet</b><span>Be the first to join.</span></div></div>';
+  else
+  document.getElementById('richList').innerHTML = rich.map((d, i) => `
+    <div class="row${d.you ? ' you' : ''}">
+      <div class="ava" style="background:${d.color}2b;color:${d.color}">${d.initials}</div>
+      <div class="who"><b>${i + 1}. ${d.name}</b><span>${d.freed} ${d.freed === 1 ? 'person' : 'people'} set free</span></div>
+      <div class="amt"><b>${fmt(d.donated)}</b><span class="pill tier">${tier(d)}</span></div>
+    </div>`).join('');
+  document.getElementById('debtList').innerHTML = (mode === 'real' && !realApps.length ? '<div class="row"><div class="who"><b>No Debtman applications yet</b><span>First cards come from partner referrals and verified applications.</span></div></div>' : (mode === 'real' ? realApps : allApps).map(a => {
+    const v = verdicts[a.id];
+    const done = remaining(a) === 0;
+    const pct = Math.min(100, Math.round(a.funded_usd / a.amount_usd * 100));
+    const pill = done ? '<span class="pill settled">SETTLED</span>'
+      : v ? `<span class="pill ${v.verdict}">${v.verdict === 'verified' ? 'Verified' : v.verdict === 'review' ? 'In review' : 'Rejected'} · ${v.trust_score}/100</span>`
+      : '<span class="pill review">Awaiting verification</span>';
+    return `
+    <div class="row">
+      <div class="ava" style="background:${a.color}2b;color:${a.color}">${a.initials}</div>
+      <div class="who"><b>${a.name} · ${a.city}</b><span>${a.category} — ${a.creditor}</span>
+        <div class="minibar"><i style="width:${pct}%"></i></div></div>
+      <div class="amt"><b>${fmt(remaining(a))}</b>${pill}</div>
+    </div>`;
+  }).join(''));
+}
+
+function cardHTML(a, cls) {
+  const v = verdicts[a.id];
+  const pct = Math.min(100, Math.round(a.funded_usd / a.amount_usd * 100));
+  return `
+  <div class="card ${cls}" style="--glow:${a.color}40">
+    <div class="stamp settle">SETTLE</div><div class="stamp skip">SKIP</div>
+    <div class="toprow">
+      <div class="avatar" style="background:linear-gradient(145deg,${a.color}59,${a.color}26);color:${a.color}">${a.initials}</div>
+      ${v ? `<div class="trust"><div class="ring" style="--p:${v.trust_score}"><i>${v.trust_score}</i></div><span>TRUST SCORE</span></div>` : ''}
+    </div>
+    <div class="name">${a.name}, ${a.age}</div>
+    <div class="meta">${a.job} · ${a.city}</div>
+    <div class="chips">
+      <span class="chip">${a.category}</span>
+      ${v ? `<span class="chip ${v.verdict === 'verified' ? 'verified' : 'review'}">${v.verdict === 'verified' ? 'Verified by Savant' : 'Needs review'}</span>` : ''}
+    </div>
+    <p class="story">“${a.story}”</p>
+    <div class="installments">
+      <span>HELP IN<br>PARTS</span>
+      <button class="inst" type="button" data-amt="10">$10</button>
+      <button class="inst" type="button" data-amt="20">$20</button>
+      <button class="inst" type="button" data-amt="all">ALL</button>
+    </div>
+    <div class="amount">
+      <div class="label">Remaining debt</div>
+      <div class="amountrow">
+        <div class="value">${fmt(remaining(a))}</div>
+        <button class="chatfab" type="button">Chat</button>
+      </div>
+      <div class="creditor">${a.xhandle ? 'X Money: @' + a.xhandle + ' · ' : ''}paid directly to: ${a.creditor}</div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="barlabel"><span>${fmt(a.funded_usd)} raised</span><span>${pct}% of ${fmt(a.amount_usd)}</span></div>
+    </div>
+  </div>`;
+}
+
+function myCard() { return [...apps, ...realApps].find(a => a.id === myDebtId); }
+function renderDebtDash() {
+  const a = myCard(), el = document.getElementById('debtDash');
+  if (!a) { el.style.display = 'none'; return; }
+  el.style.display = '';
+  document.getElementById('debtDashTitle').textContent = 'Debtman dashboard — ' + a.name;
+  document.getElementById('debtDashSub').textContent =
+    a.category + ' · owed to ' + a.creditor + (a.xhandle ? ' · X Money @' + a.xhandle : '');
+  document.getElementById('ddTotal').textContent = fmt(a.amount_usd);
+  document.getElementById('ddReceived').textContent = fmt(a.funded_usd);
+  document.getElementById('ddRemaining').textContent = fmt(remaining(a));
+  document.getElementById('ddDonors').textContent = myDonations.length;
+  document.getElementById('ddBar').style.width = Math.min(100, a.funded_usd / a.amount_usd * 100) + '%';
+  document.getElementById('ddStatus').textContent = remaining(a) === 0
+    ? 'SETTLED — your debt is fully paid. Dont Cry.'
+    : 'Your card is LIVE in the deck. Richmen can swipe right or send $10 / $20 / ALL.';
+  document.getElementById('ddList').innerHTML = myDonations.length
+    ? myDonations.slice().reverse().map(d =>
+        `<div class="row"><div class="ava" style="background:#2ee6a8;color:#04241a">+</div>
+         <div class="meta"><b>${fmt(d.amount)} received</b><span>${d.from} · ${d.when}</span></div></div>`).join('')
+    : '<div class="sub">No donations yet. Your card is live — the first Richman is coming.</div>';
+  renderInbox();
+}
+function renderInbox() {
+  const el = document.getElementById('inboxList');
+  el.innerHTML = inbox.length ? inbox.map((t, i) => {
+    const last = t.msgs[t.msgs.length - 1];
+    return `<div class="row" style="cursor:pointer" onclick="openInboxThread(${i})">
+      <div class="ava" style="background:${t.color}2b;color:${t.color}">${t.initials}</div>
+      <div class="meta"><b>${t.from}${t.unread ? ' · new' : ''}</b><span>${last.me ? 'You: ' : ''}${last.text}</span></div>
+      <span class="pill">${t.msgs.length} msgs</span></div>`;
+  }).join('') : '<div class="sub">No messages yet. When a Richman chats your card, it lands here.</div>';
+  if (openThread >= 0 && inbox[openThread]) {
+    const t = inbox[openThread];
+    document.getElementById('threadBox').style.display = '';
+    document.getElementById('threadTitle').textContent = 'Chat with ' + t.from;
+    document.getElementById('threadMsgs').innerHTML = t.msgs.map(m =>
+      `<div class="m ${m.me ? 'me' : 'them'}" style="align-self:${m.me ? 'flex-end' : 'flex-start'}">${m.img ? `<img src="${m.img}" alt="photo">` : m.text}</div>`).join('');
+    const box = document.getElementById('threadMsgs'); box.scrollTop = box.scrollHeight;
+  }
+}
+function openInboxThread(i) { openThread = i; inbox[i].unread = false; renderInbox(); }
+function sendPhoto(input, who) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    if (who === 'debt') {
+      if (openThread < 0) return;
+      inbox[openThread].msgs.push({ me: true, img: reader.result, text: 'Photo' });
+      renderInbox();
+    } else {
+      const box = document.getElementById('msgs');
+      const d = document.createElement('div');
+      d.className = 'm me';
+      d.innerHTML = `<img src="${reader.result}" alt="photo">`;
+      box.appendChild(d); box.scrollTop = box.scrollHeight;
+      setTimeout(() => addMsg('Thank you for the photo. Savant guard checked it — no contact details or payment requests found.', 'them'), 700);
+    }
+  };
+  reader.readAsDataURL(file);
+  input.value = '';
+}
+function sendReply() {
+  const input = document.getElementById('threadInput');
+  const text = input.value.trim();
+  if (!text || openThread < 0) return;
+  if (/(\d[\s-]?){7,}|https?:|www\.|\.com|transfer|bank account/i.test(text)) {
+    inbox[openThread].msgs.push({ me: false, text: 'Blocked by Savant guard: no phone numbers, links, or off-platform payment requests. Keep it inside Dont Cry.' });
+  } else {
+    inbox[openThread].msgs.push({ me: true, text });
+  }
+  input.value = '';
+  renderInbox();
+}
+function viewMyCard() {
+  const list = deckApps(), i = list.findIndex(a => a.id === myDebtId);
+  if (i >= 0) { idx = i; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  else showFail('Your card is in the other mode');
+}
+function withdrawCard() {
+  apps = apps.filter(a => a.id !== myDebtId);
+  realApps = realApps.filter(a => a.id !== myDebtId);
+  allApps = allApps.filter(a => a.id !== myDebtId);
+  myDebtId = null; myDonations = []; idx = 0; render();
+  showFail('Your card was withdrawn', true);
+}
+function render() {
+  renderDebtDash();
+  const debtHere = myCard() && deckApps().some(a => a.id === myDebtId);
+  const loggedIn = joinedRich || debtHere;
+  document.getElementById('joinRow').style.display = loggedIn ? 'none' : '';
+  document.getElementById('joinHint').style.display = loggedIn ? 'none' : '';
+  const li = document.getElementById('loggedInAs');
+  li.style.display = loggedIn ? '' : 'none';
+  li.textContent = loggedIn
+    ? 'Logged in as ' + (joinedRich ? 'Richman' : 'Debtman') + (debtHere && !joinedRich ? ': ' + myCard().name : '')
+    : '';
+  saveState();
+  document.getElementById('balance').textContent = fmt(balance);
+  document.getElementById('paidCount').textContent = paidCount;
+  document.getElementById('paidAmount').textContent = fmt(paidAmount);
+  renderDashboard();
+  const deck = document.getElementById('deck');
+  if (mode === 'real' && !realApps.length) {
+    deck.innerHTML = `<div class="emptyreal"><b>Real Mode · X Money</b>
+      <span>No Debtman cards yet. Apply as a Debtman with your X Money handle, and your card appears here for Richmen to settle.</span>
+      <span>Payments go through X Money: direct to the Debtman, or into the Dont Cry pool first.</span></div>`;
+    return;
+  }
+  const slice = deckApps().slice(idx, idx + 3);
+  if (!slice.length) {
+    deck.innerHTML = '<div class="empty">You have seen every profile in this deck.<br>Thank you for being a good person today.<br><br>Press undo to go back.</div>';
+    return;
+  }
+  deck.innerHTML = slice.map((a, i) =>
+    cardHTML(a, i === 0 ? 'top' : i === 1 ? 'behind1' : 'behind2')).reverse().join('');
+  drag(deck.querySelector('.card.top'));
+  deck.querySelectorAll('.card.top .inst').forEach(b => {
+    b.addEventListener('pointerdown', e => e.stopPropagation());
+    b.onclick = () => pay(b.dataset.amt === 'all' ? remaining(currentApp()) : +b.dataset.amt);
+  });
+  const fab = deck.querySelector('.card.top .chatfab');
+  if (fab) {
+    fab.addEventListener('pointerdown', e => e.stopPropagation());
+    fab.onclick = openChat;
+  }
+}
+
+let failTimer;
+function showFail(msg, ok) {
+  const t = document.getElementById('failToast');
+  t.textContent = msg || 'Failed: insufficient balance';
+  t.style.background = ok ? 'linear-gradient(90deg,#2ee6a8,#38bdf8)' : '';
+  t.style.color = ok ? '#04241a' : '';
+  t.classList.add('show');
+  clearTimeout(failTimer);
+  failTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+function snapBack(el) {
+  el.classList.add('snap');
+  el.style.transform = '';
+  el.querySelector('.stamp.settle').style.opacity = 0;
+  el.querySelector('.stamp.skip').style.opacity = 0;
+  const behind = el.parentElement && el.parentElement.querySelector('.card.behind1');
+  if (behind) { behind.style.transform = ''; behind.style.filter = ''; }
+}
+
+function drag(el) {
+  if (!el) return;
+  let startX = 0, startY = 0, dx = 0, dy = 0, down = false, lastX = 0, lastT = 0, vx = 0;
+  el.addEventListener('pointerdown', e => {
+    down = true; dx = 0; dy = 0; startX = lastX = e.clientX; startY = e.clientY; lastT = performance.now(); vx = 0;
+    el.classList.remove('snap'); el.setPointerCapture(e.pointerId);
+  });
+  el.addEventListener('pointermove', e => {
+    if (!down) return;
+    const now = performance.now();
+    vx = (e.clientX - lastX) / Math.max(1, now - lastT);
+    lastX = e.clientX; lastT = now;
+    dx = e.clientX - startX; dy = (e.clientY - startY) * 0.35;
+    el.style.transform = `translate(${dx}px,${dy}px) rotate(${dx / 16}deg)`;
+    el.querySelector('.stamp.settle').style.opacity = Math.max(0, Math.min(1, dx / 100));
+    el.querySelector('.stamp.skip').style.opacity = Math.max(0, Math.min(1, -dx / 100));
+    const behind = el.parentElement.querySelector('.card.behind1');
+    if (behind) {
+      const p = Math.min(1, Math.abs(dx) / 160);
+      behind.style.transform = `translateY(${16 - 16 * p}px) scale(${0.955 + 0.045 * p})`;
+      behind.style.filter = `brightness(${0.75 + 0.25 * p})`;
+    }
+  });
+  const release = () => {
+    if (!down) return;
+    down = false;
+    if (dx > 110 || vx > 0.9) {
+      if (!joinedRich) { snapBack(el); openJoin('rich'); return; }
+      if (remaining(currentApp()) > balance) { snapBack(el); showFail(); return; }
+      return fly(el, 1, () => pay(remaining(currentApp())));
+    }
+    if (dx < -110 || vx < -0.9) return fly(el, -1, () => { history.push({ type:'skip' }); idx++; render(); });
+    snapBack(el);
+  };
+  el.addEventListener('pointerup', release);
+  el.addEventListener('pointercancel', release);
+}
+
+function fly(el, dir, done) {
+  el.classList.add('fly');
+  el.style.transform = `translate(${dir * (window.innerWidth * 0.75)}px,-40px) rotate(${dir * 22}deg)`;
+  el.style.opacity = '0';
+  setTimeout(done, 380);
+}
+
+function topCard() { return document.querySelector('.card.top'); }
+
+function skip() {
+  const el = topCard();
+  if (!el) return;
+  fly(el, -1, () => { history.push({ type:'skip' }); idx++; render(); });
+}
+
+function pay(amount) {
+  if (!joinedRich) { render(); openJoin('rich'); return; }
+  if (mode === 'real') { render(); openXPay(amount); return; }
+  const a = currentApp();
+  if (!a || amount <= 0) { render(); return; }
+  amount = Math.min(amount, remaining(a));
+  if (amount > balance) { showFail(); render(); return; }
+  if (amount <= 0) { showFail(); render(); return; }
+  balance -= amount; a.funded_usd += amount; paidAmount += amount; paidCount++;
+  if (a.id === myDebtId) { myDonations.push({ amount, from: 'A Richman (demo)', when: 'just now' });
+    inbox.unshift({ from: 'A Richman', initials: 'R', color: '#2ee6a8', unread: true,
+      msgs: [{ me: false, text: 'I just sent ' + fmt(amount) + ' toward your debt. Stay strong.' }] }); }
+  const me = donors.find(d => d.you); me.donated += amount;
+  if (remaining(a) === 0) {
+    me.freed++;
+    history.push({ type:'settle', app:a, amount });
+    document.getElementById('celebrateText').innerHTML =
+      `<b>${a.name}</b>'s debt of <b>${fmt(a.amount_usd)}</b> is officially settled.<br>Paid directly to: ${a.creditor}.<br>One swipe, one person free. Dont Cry.`;
+    document.getElementById('celebrate').style.display = 'grid';
+    confetti();
+    idx++;
+  } else {
+    history.push({ type:'partial', app:a, amount });
+  }
+  render();
+}
+
+function settle() {
+  if (!joinedRich) { openJoin('rich'); return; }
+  const a = currentApp(), el = topCard();
+  if (!a || !el) return;
+  if (remaining(a) > balance) { showFail(); return; }
+  fly(el, 1, () => pay(remaining(a)));
+}
+
+function undo() {
+  const h = history.pop();
+  if (!h) return;
+  const me = donors.find(d => d.you);
+  if (h.type === 'skip') { idx = Math.max(0, idx - 1); }
+  if (h.type === 'partial') {
+    h.app.funded_usd -= h.amount; balance += h.amount; paidAmount -= h.amount; me.donated -= h.amount; paidCount--;
+  }
+  if (h.type === 'settle') {
+    h.app.funded_usd -= h.amount; balance += h.amount; paidAmount -= h.amount;
+    me.donated -= h.amount; me.freed--; paidCount--; idx = Math.max(0, idx - 1);
+  }
+  render();
+}
+
+function confetti() {
+  const colors = ['#ffb020', '#2ee6a8', '#38bdf8', '#fb7185', '#a78bfa'];
+  for (let i = 0; i < 80; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = colors[i % colors.length];
+    c.style.animationDelay = (Math.random() * 0.5) + 's';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 3600);
+  }
+}
+
+document.getElementById('skipBtn').onclick = skip;
+document.getElementById('payBtn').onclick = settle;
+document.getElementById('undoBtn').onclick = undo;
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowRight') settle();
+  if (e.key === 'ArrowLeft') skip();
+  if (e.key.toLowerCase() === 'z') undo();
+});
+
+/* ---------- guarded chat ---------- */
+let chatApp = null;
+const QUICK = [
+  'Is this debt really yours?',
+  'Can I see proof of the bill?',
+  'What happens after I pay?',
+  'Are you asking anyone else for help?',
+];
+function replyFor(a, q) {
+  const doc = a.documents[0];
+  const v = verdicts[a.id];
+  q = q.toLowerCase();
+  if (q.includes('really yours') || q.includes('asli'))
+    return `Yes. I applied myself through the partner foundation, and my documents were checked before this card was listed. Savant gave my application a trust score of ${v ? v.trust_score : '-'} out of 100.`;
+  if (q.includes('proof') || q.includes('bill') || q.includes('bukti'))
+    return `The verified document on file says: "${doc}" I cannot send documents in chat for safety, but the foundation confirmed it directly with the creditor.`;
+  if (q.includes('after i pay') || q.includes('happens'))
+    return `Your money never comes to me. It goes directly to ${a.creditor}, and the settlement proof is posted on my card for everyone to see.`;
+  if (q.includes('anyone else') || q.includes('asking'))
+    return `Only through Dont Cry. The same invoice can only be listed once on the platform — that is exactly what the verification checks.`;
+  if (q.includes('why') || q.includes('kenapa'))
+    return a.story;
+  return `Thank you for asking. Short version: ${a.story} If you settle, payment goes straight to ${a.creditor}, not to me.`;
+}
+function addMsg(text, cls) {
+  const d = document.createElement('div');
+  d.className = 'm ' + cls; d.textContent = text;
+  const box = document.getElementById('msgs');
+  box.appendChild(d); box.scrollTop = box.scrollHeight;
+}
+function openChat() {
+  const a = currentApp();
+  if (!a) return;
+  chatApp = a;
+  document.getElementById('chatAva').textContent = a.initials;
+  document.getElementById('chatAva').style.background = a.color + '2b';
+  document.getElementById('chatAva').style.color = a.color;
+  document.getElementById('chatName').textContent = 'Chat with ' + a.name;
+  const v = verdicts[a.id];
+  document.getElementById('chatMeta').textContent =
+    `${a.category} · ${fmt(remaining(a))} remaining · trust ${v ? v.trust_score : '-'}/100 · verified by Savant`;
+  document.getElementById('msgs').innerHTML = '';
+  addMsg(`Hi, I am ${a.name} from ${a.city}. Ask me anything about my debt before you decide.`, 'them');
+  document.getElementById('quick').innerHTML =
+    QUICK.map(q => `<button>${q}</button>`).join('');
+  document.querySelectorAll('#quick button').forEach(b => b.onclick = () => sendChat(b.textContent));
+  document.getElementById('chat').style.display = 'grid';
+  document.getElementById('chatInput').focus();
+}
+function closeChat() { document.getElementById('chat').style.display = 'none'; }
+function sendChat(text) {
+  text = (text || '').trim();
+  if (!text || !chatApp) return;
+  if (/(\+?\d[\d\s-]{7,}\d|https?:|www\.|wa\.me|t\.me|@\w+\.\w+)/i.test(text)) {
+    addMsg(text, 'me');
+    addMsg('Blocked by Savant guard: contact details and links cannot be shared. Keep payment inside Dont Cry, directly to the creditor.', 'sys');
+    return;
+  }
+  addMsg(text, 'me');
+  const a = chatApp;
+  setTimeout(() => addMsg(replyFor(a, text), 'them'), 750);
+}
+document.getElementById('sendBtn').onclick = () => {
+  const i = document.getElementById('chatInput');
+  sendChat(i.value); i.value = '';
+};
+document.getElementById('chatInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('sendBtn').click();
+  e.stopPropagation();
+});
+document.getElementById('chat').addEventListener('click', e => {
+  if (e.target.id === 'chat') closeChat();
+});
+
+
+/* ---------- onboarding: richman / debtman ---------- */
+let joinMode = 'rich';
+function openJoin(mode) {
+  joinMode = mode;
+  const form = document.getElementById('joinForm');
+  if (mode === 'rich') {
+    document.getElementById('joinTitle').textContent = 'Join as Richman';
+    document.getElementById('joinMeta').textContent = 'Set people free, one swipe at a time';
+    form.innerHTML = `
+      <label>DISPLAY NAME</label><input id="jName" placeholder="e.g. Anonymous Giver" maxlength="40">
+      <label>X MONEY HANDLE</label><input id="jX" placeholder="e.g. yourhandle (without @)" maxlength="30">
+      <label>STARTING BALANCE (USD)</label>
+      <select id="jAmount"><option>100</option><option selected>500</option><option>1000</option><option>5000</option></select>
+      <button class="submit" onclick="submitRich()">Create my Richman account</button>`;
+  } else {
+    document.getElementById('joinTitle').textContent = 'Apply as Debtman';
+    document.getElementById('joinMeta').textContent = 'Fill this in and your card appears in the deck';
+    form.innerHTML = `
+      <label>YOUR NAME (OR INITIALS)</label><input id="jName" placeholder="e.g. Sari" maxlength="40">
+      <label>CITY</label><input id="jCity" placeholder="e.g. Solo, Indonesia" maxlength="60">
+      <label>DEBT CATEGORY</label>
+      <select id="jCat"><option>Medical</option><option>Education</option><option>Work tools</option><option>Small business</option></select>
+      <label>AMOUNT OWED (USD)</label><input id="jAmount" type="number" min="10" max="2000" value="500">
+      <label>CREDITOR (WHO YOU OWE)</label><input id="jCreditor" placeholder="e.g. City Hospital" maxlength="60">
+      <label>YOUR JOB</label><input id="jJob" placeholder="e.g. Delivery driver" maxlength="40">
+      <label>X MONEY HANDLE (WHERE SETTLEMENT IS SENT)</label><input id="jX" placeholder="e.g. yourhandle (without @)" maxlength="30">
+      <label>YOUR STORY</label><textarea id="jStory" rows="3" maxlength="400" placeholder="What happened, and what changes when this debt is gone?"></textarea>
+      <button class="submit" onclick="submitDebt()">Create my card</button>`;
+  }
+  document.getElementById('join').style.display = 'grid';
+}
+function closeJoin() { document.getElementById('join').style.display = 'none'; }
+function submitRich() {
+  const name = document.getElementById('jName').value.trim() || 'New Richman';
+  const amount = +document.getElementById('jAmount').value;
+  myXHandle = (document.getElementById('jX')?.value || '').trim().replace(/^@/, '');
+  balance = joinedRich ? balance + amount : amount;
+  joinedRich = true;
+  document.getElementById('stats').style.display = 'flex';
+  document.getElementById('joinHint').style.display = 'none';
+  donors.find(d => d.you).name = name + ' (you)';
+  closeJoin(); render();
+  alert(`Welcome, ${name}. Your donor balance is now $${balance.toLocaleString('en-US')}. Start swiping.`);
+}
+function submitDebt() {
+  const name = document.getElementById('jName').value.trim() || 'New Applicant';
+  const city = document.getElementById('jCity').value.trim() || 'Indonesia';
+  const cat = document.getElementById('jCat').value;
+  const amount = Math.max(10, Math.min(2000, +document.getElementById('jAmount').value || 500));
+  const story = document.getElementById('jStory').value.trim() || 'Application submitted through the demo form.';
+  const app = {
+    id: 'app-new-' + Date.now(), name, age: '-', city, job: document.getElementById('jJob')?.value.trim() || 'Applicant', category: cat,
+    amount_usd: amount, funded_usd: 0, creditor: document.getElementById('jCreditor')?.value.trim() || 'To be confirmed',
+    story, xhandle: (document.getElementById('jX')?.value || '').trim().replace(/^@/, ''),
+    documents: [], initials: name.slice(0, 2).toUpperCase(), color: '#2ee6a8',
+  };
+  (mode === 'real' ? realApps : apps).unshift(app);
+  if (mode !== 'real') allApps.unshift(app);
+  verdicts[app.id] = { verdict: 'verified', trust_score: 85, reasons: ['Self-submitted card.'] };
+  myDebtId = app.id; myDonations = []; openThread = -1;
+  inbox = [
+    { from: 'Anonymous Richman', initials: 'AR', color: '#ffb020', unread: true, msgs: [
+      { me: false, text: 'Hi, is this debt really yours? I want to help but I need to be sure.' } ] },
+    { from: 'Maya R.', initials: 'MR', color: '#fb7185', unread: true, msgs: [
+      { me: false, text: 'What happens after I pay? Does the money go to ' + app.creditor + ' directly?' } ] },
+    { from: 'Old Hartono', initials: 'OH', color: '#38bdf8', unread: true, msgs: [
+      { me: false, text: 'Are you asking anyone else for help with this same bill?' } ] },
+  ];
+  idx = 0;
+  closeJoin(); render();
+  document.getElementById('debtDash').scrollIntoView({ behavior: 'smooth' });
+  showFail('Welcome, ' + name + ' — your card is live', true);
+}
+document.getElementById('join').addEventListener('click', e => {
+  if (e.target.id === 'join') closeJoin();
+});
+
+
+
+
+/* ---------- demo / real mode ---------- */
+function setMode(m) {
+  wallets[mode] = { balance, joined: joinedRich };
+  mode = m; idx = 0;
+  balance = wallets[m].balance;
+  joinedRich = wallets[m].joined;
+  document.getElementById('stats').style.display = joinedRich ? 'flex' : 'none';
+  document.getElementById('joinHint').style.display = joinedRich ? 'none' : '';
+  document.getElementById('modeDemo').classList.toggle('active', m === 'demo');
+  const rb = document.getElementById('modeReal');
+  rb.classList.toggle('active', m === 'real');
+  rb.classList.toggle('real', m === 'real');
+  document.getElementById('modeBadge').textContent = m === 'demo'
+    ? 'DEMO MODE · fictional data · no real money moves · all amounts in USD'
+    : 'payments via X Money';
+  const vp = document.getElementById('verifyPanel'); const rp = document.getElementById('rejectedPanel');
+  if (vp) vp.style.display = m === 'real' ? 'none' : ''; if (rp && m === 'real') rp.style.display = 'none';
+  render();
+}
+
+
+/* ---------- persistence (demo-grade database) ---------- */
+const LS_KEY = 'dontcry-state-v1';
+function saveState() {
+  try {
+    localStorage.setItem(LS_KEY, JSON.stringify({
+      balance, paidCount, paidAmount, idx, joinedRich, realApps, poolBalance, myXHandle, wallets: { ...wallets, [mode]: { balance, joined: joinedRich } },
+      you: donors.find(d => d.you),
+      funded: Object.fromEntries(allApps.map(a => [a.id, a.funded_usd])),
+      extraApps: allApps.filter(a => String(a.id).startsWith('app-new-')),
+    }));
+  } catch {}
+}
+function restoreState() {
+  try {
+    const st = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
+    if (!st) return;
+    balance = st.balance || 0; paidCount = st.paidCount || 0;
+    paidAmount = st.paidAmount || 0; idx = st.idx || 0;
+    joinedRich = !!st.joinedRich; realApps = st.realApps || []; poolBalance = st.poolBalance || 0; myXHandle = st.myXHandle || ''; if (st.wallets) Object.assign(wallets, st.wallets);
+    for (const a of st.extraApps || []) {
+      allApps.push(a);
+      verdicts[a.id] = { verdict: 'review', trust_score: 0, reasons: ['Awaiting Savant batch verification and creditor confirmation.'] };
+    }
+    for (const a of allApps) if (st.funded && st.funded[a.id] != null) a.funded_usd = st.funded[a.id];
+    if (st.you) Object.assign(donors.find(d => d.you), st.you);
+    if (joinedRich) {
+      document.getElementById('stats').style.display = 'flex';
+      document.getElementById('joinHint').style.display = 'none';
+    }
+  } catch {}
+}
+
+
+/* ---------- X Money real payments ---------- */
+let xpayAmount = 0;
+function openXPay(amount) {
+  const a = currentApp();
+  if (!a) return;
+  xpayAmount = Math.min(amount, remaining(a));
+  document.getElementById('xpayMeta').textContent =
+    `${fmt(xpayAmount)} for ${a.name} · X Money @${a.xhandle || 'not set'}`;
+  document.getElementById('xpayNote').textContent = a.xhandle
+    ? `From your X Money${myXHandle ? ' @' + myXHandle : ''} to @${a.xhandle}. Pool balance currently ${fmt(poolBalance)}.`
+    : 'This Debtman has not added an X Money handle yet. Pool route only.';
+  document.getElementById('xpay').style.display = 'grid';
+  document.getElementById('xOpenProfile').href = a.xhandle ? 'https://x.com/' + a.xhandle : 'https://money.x.com/en';
+}
+function closeXPay() { document.getElementById('xpay').style.display = 'none'; }
+function confirmXPay() {
+  const a = currentApp();
+  if (!a || xpayAmount <= 0) return closeXPay();
+  const route = document.getElementById('xRoute').value;
+  if (route === 'direct' && !a.xhandle) { alert('No X Money handle on this card. Use the pool route.'); return; }
+  if (xpayAmount > balance) { showFail(); return; }
+  balance -= xpayAmount; a.funded_usd += xpayAmount; paidAmount += xpayAmount; paidCount++;
+  if (a.id === myDebtId) myDonations.push({ amount: xpayAmount, from: 'A Richman via X Money', when: 'just now' });
+  const me = donors.find(d => d.you); me.donated += xpayAmount;
+  if (route === 'pool') poolBalance += xpayAmount;
+  history.push({ type: remaining(a) === 0 ? 'settle' : 'partial', app: a, amount: xpayAmount });
+  closeXPay();
+  if (remaining(a) === 0) {
+    me.freed++;
+    document.getElementById('celebrateText').innerHTML =
+      `<b>${a.name}</b>'s debt of <b>${fmt(a.amount_usd)}</b> is settled via X Money (${route === 'pool' ? 'Dont Cry pool' : 'direct to @' + a.xhandle}).<br>One swipe, one person free. Dont Cry.`;
+    document.getElementById('celebrate').style.display = 'grid';
+    confetti(); idx++;
+  }
+  render();
+}
+
+function copyXPay() {
+  const a = currentApp();
+  if (!a) return;
+  const text = `Dont Cry settlement: ${fmt(xpayAmount)} to @${a.xhandle || ''} via X Money (${document.getElementById('xRoute').value})`;
+  if (navigator.clipboard) navigator.clipboard.writeText(text);
+  alert('Payment details copied: ' + text);
+}
+document.getElementById('xpay').addEventListener('click', e => {
+  if (e.target.id === 'xpay') closeXPay();
+});
+
+load();
+</script>
+</body>
+</html>

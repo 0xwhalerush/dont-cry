@@ -1,0 +1,173 @@
+{
+  "note": "ALL PROFILES ARE FICTIONAL DEMO DATA. No real people, no real debts, no real money moves in this demo. All amounts in USD.",
+  "applications": [
+    {
+      "id": "app-001",
+      "name": "Sari",
+      "age": 34,
+      "city": "Solo, Indonesia",
+      "job": "Home tailor",
+      "category": "Medical",
+      "amount_usd": 1850,
+      "funded_usd": 420,
+      "creditor": "Public hospital (child's inpatient bill)",
+      "story": "My youngest child spent 9 days in hospital with pneumonia. Insurance covered part of it; the rest is a bill I am paying off while still sewing from home.",
+      "documents": [
+        "Hospital invoice No. INV-2026-0317 in the name of Sari W., total $1,850, due 2026-12-28.",
+        "Certificate of financial hardship from the local government office, issued 2026-11-20.",
+        "Bank statements, 3 months: average income $240/month from tailoring work."
+      ],
+      "initials": "S",
+      "color": "#f59e0b"
+    },
+    {
+      "id": "app-002",
+      "name": "Budi",
+      "age": 41,
+      "city": "Bekasi, Indonesia",
+      "job": "Motorbike taxi driver",
+      "category": "Work tools",
+      "amount_usd": 720,
+      "funded_usd": 610,
+      "creditor": "Motorbike leasing (final 6 installments)",
+      "story": "This motorbike is my only way to work. Orders were slow for two months and I fell behind. If the leasing company takes it, I cannot work at all.",
+      "documents": [
+        "Leasing contract No. LS-77812 in the name of Budi H., remaining principal $720.",
+        "Payment history: 30 of 36 installments paid on time before falling behind.",
+        "Driver account active since 2019, rating 4.92."
+      ],
+      "initials": "B",
+      "color": "#38bdf8"
+    },
+    {
+      "id": "app-003",
+      "name": "Dewi",
+      "age": 21,
+      "city": "Yogyakarta, Indonesia",
+      "job": "Final-year student",
+      "category": "Education",
+      "amount_usd": 1200,
+      "funded_usd": 150,
+      "creditor": "University (tuition, 2 semesters)",
+      "story": "My father lost his job last year. I work part-time at a cafe, but two semesters of tuition are still out of reach. Next semester I may be forced to drop out.",
+      "documents": [
+        "Tuition bill No. UKT-2026-5521 in the name of Dewi A., total $1,200 for 2 semesters.",
+        "Transcript: GPA 3.71, no repeated courses.",
+        "Part-time cafe payslip: $110/month."
+      ],
+      "initials": "D",
+      "color": "#a78bfa"
+    },
+    {
+      "id": "app-004",
+      "name": "Rahman",
+      "age": 58,
+      "city": "Makassar, Indonesia",
+      "job": "Grocery shop owner",
+      "category": "Small business",
+      "amount_usd": 2500,
+      "funded_usd": 300,
+      "creditor": "Savings and loan cooperative",
+      "story": "My shop flooded twice this year and the stock was ruined both times. The cooperative loan was meant to restart the shop; now the interest is what is strangling me, not the principal.",
+      "documents": [
+        "Cooperative agreement No. KSP-2210 in the name of Rahman, remaining $2,500.",
+        "Photos of flood damage to the shop, February and October 2026.",
+        "Daily sales records averaging $85/day before the floods."
+      ],
+      "initials": "R",
+      "color": "#34d399"
+    },
+    {
+      "id": "app-005",
+      "name": "Rina",
+      "age": 29,
+      "city": "Semarang, Indonesia",
+      "job": "Contract school teacher",
+      "category": "Medical",
+      "amount_usd": 980,
+      "funded_usd": 98,
+      "creditor": "Licensed online lender (mother's surgery)",
+      "story": "My mother needed cataract surgery and I borrowed from a licensed online lender because there was no other option at the time. My teaching salary is $180 a month and the interest keeps running.",
+      "documents": [
+        "Licensed lender contract No. PJ-90431 in the name of Rina P., remaining $980.",
+        "Eye hospital receipt for cataract surgery, $1,140, March 2026.",
+        "Contract teacher decree, salary $180/month."
+      ],
+      "initials": "R",
+      "color": "#fb7185"
+    },
+    {
+      "id": "app-006",
+      "name": "Andi",
+      "age": 47,
+      "city": "Banyuwangi, Indonesia",
+      "job": "Fisherman",
+      "category": "Work tools",
+      "amount_usd": 3100,
+      "funded_usd": 550,
+      "creditor": "Bank micro-loan (boat engine repair)",
+      "story": "My boat engine died in the middle of fishing season. The micro-loan paid for a new engine, but this year's catch is down because of the weather. This boat feeds four crew families.",
+      "documents": [
+        "Micro-loan agreement No. KUR-66120 in the name of Andi S., remaining $3,100.",
+        "Photo of the broken boat engine and workshop invoice for $2,970.",
+        "Active fisherman card, Mina Sejahtera fishermen's group."
+      ],
+      "initials": "A",
+      "color": "#22d3ee"
+    },
+    {
+      "id": "app-007",
+      "name": "Agus",
+      "age": 38,
+      "city": "Surabaya, Indonesia",
+      "job": "Factory worker",
+      "category": "Medical",
+      "amount_usd": 1500,
+      "funded_usd": 0,
+      "creditor": "Private hospital (child's surgery)",
+      "story": "My child had emergency appendix surgery. The hospital bill of $1,500 must be paid this month.",
+      "documents": [
+        "Hospital invoice No. INV-8841 in the name of Agus P., total $1,500, patient: child, diagnosis appendicitis.",
+        "ID card and family card attached."
+      ],
+      "initials": "A",
+      "color": "#94a3b8"
+    },
+    {
+      "id": "app-008",
+      "name": "Agus S.",
+      "age": 38,
+      "city": "Sidoarjo, Indonesia",
+      "job": "Self-employed",
+      "category": "Medical",
+      "amount_usd": 1500,
+      "funded_usd": 0,
+      "creditor": "Private hospital (wife's surgery)",
+      "story": "My wife had emergency surgery and the hospital bill is $1,500. Please help us.",
+      "documents": [
+        "Hospital invoice No. INV-8841 in the name of Agus P., total $1,500, patient: child, diagnosis appendicitis.",
+        "Photo of the same invoice as another application, under a different applicant name."
+      ],
+      "initials": "AS",
+      "color": "#64748b"
+    },
+    {
+      "id": "app-009",
+      "name": "Joko",
+      "age": 26,
+      "city": "Jakarta, Indonesia",
+      "job": "Freelancer",
+      "category": "Consumptive",
+      "amount_usd": 8000,
+      "funded_usd": 0,
+      "creditor": "Credit card (gadgets and holidays)",
+      "story": "I say I earn $200 a month but my credit card debt is $8,000 from gadgets and holidays. Please pay it off.",
+      "documents": [
+        "Credit card statement $8,000, transactions: flagship phone, gaming laptop, holiday tickets.",
+        "Declared income $200/month with no supporting evidence."
+      ],
+      "initials": "J",
+      "color": "#f87171"
+    }
+  ]
+}

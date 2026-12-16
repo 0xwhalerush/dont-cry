@@ -1,0 +1,1613 @@
+{
+  "note": "Dont Cry beta dataset: 100 fictional people from around the world (50 Debtman, 50 Richman). English, USD. Simulated verification for beta testing only.",
+  "applications": [
+    {
+      "id": "beta-001",
+      "name": "Emma",
+      "age": 38,
+      "city": "London, United Kingdom",
+      "job": "nurse",
+      "category": "Medical",
+      "amount_usd": 1750,
+      "funded_usd": 0,
+      "creditor": "City General Hospital",
+      "story": "A hospital bill from emergency treatment is still unpaid. Clearing it means I can return for follow-up care without fear of being turned away.",
+      "documents": [
+        "Beta verification file 001: creditor statement on record, amount $1,750."
+      ],
+      "initials": "EM",
+      "color": "#ffb020"
+    },
+    {
+      "id": "beta-002",
+      "name": "Liam",
+      "age": 27,
+      "city": "Dublin, Ireland",
+      "job": "teacher",
+      "category": "Education",
+      "amount_usd": 450,
+      "funded_usd": 0,
+      "creditor": "City College",
+      "story": "Tuition arrears are blocking my final semester. Settling this lets me graduate and start working in my field.",
+      "documents": [
+        "Beta verification file 002: creditor statement on record, amount $450."
+      ],
+      "initials": "LI",
+      "color": "#2ee6a8"
+    },
+    {
+      "id": "beta-003",
+      "name": "Sofia",
+      "age": 26,
+      "city": "Madrid, Spain",
+      "job": "delivery rider",
+      "category": "Work tools",
+      "amount_usd": 1750,
+      "funded_usd": 140,
+      "creditor": "ProTools Credit",
+      "story": "The tools I need for work were bought on credit and payments fell behind. Clearing this keeps my small business running.",
+      "documents": [
+        "Beta verification file 003: creditor statement on record, amount $1,750."
+      ],
+      "initials": "SO",
+      "color": "#a78bfa"
+    },
+    {
+      "id": "beta-004",
+      "name": "Lucas",
+      "age": 22,
+      "city": "Berlin, Germany",
+      "job": "electrician",
+      "category": "Small business",
+      "amount_usd": 1480,
+      "funded_usd": 50,
+      "creditor": "Neighborhood Credit Union",
+      "story": "A small business loan kept my shop alive through a hard year. Settling it frees my monthly income for my family.",
+      "documents": [
+        "Beta verification file 004: creditor statement on record, amount $1,480."
+      ],
+      "initials": "LU",
+      "color": "#fb7185"
+    },
+    {
+      "id": "beta-005",
+      "name": "Mia",
+      "age": 53,
+      "city": "Toronto, Canada",
+      "job": "cook",
+      "category": "Medical",
+      "amount_usd": 240,
+      "funded_usd": 0,
+      "creditor": "City General Hospital",
+      "story": "A hospital bill from emergency treatment is still unpaid. Clearing it means I can return for follow-up care without fear of being turned away.",
+      "documents": [
+        "Beta verification file 005: creditor statement on record, amount $240."
+      ],
+      "initials": "MI",
+      "color": "#38bdf8"
+    },
+    {
+      "id": "beta-006",
+      "name": "Noah",
+      "age": 33,
+      "city": "Austin, United States",
+      "job": "bus driver",
+      "category": "Education",
+      "amount_usd": 1480,
+      "funded_usd": 0,
+      "creditor": "City College",
+      "story": "Tuition arrears are blocking my final semester. Settling this lets me graduate and start working in my field.",
+      "documents": [
+        "Beta verification file 006: creditor statement on record, amount $1,480."
+      ],
+      "initials": "NO",
+      "color": "#f59e0b"
+    },
+    {
+      "id": "beta-007",
+      "name": "Ava",
+      "age": 47,
+      "city": "Sydney, Australia",
+      "job": "carpenter",
+      "category": "Work tools",
+      "amount_usd": 1980,
+      "funded_usd": 140,
+      "creditor": "ProTools Credit",
+      "story": "The tools I need for work were bought on credit and payments fell behind. Clearing this keeps my small business running.",
+      "documents": [
+        "Beta verification file 007: creditor statement on record, amount $1,980."
+      ],
+      "initials": "AV",
+      "color": "#34d399"
+    },
+    {
+      "id": "beta-008",
+      "name": "Ethan",
+      "age": 38,
+      "city": "Auckland, New Zealand",
+      "job": "cleaner",
+      "category": "Small business",
+      "amount_usd": 450,
+      "funded_usd": 50,
+      "creditor": "Neighborhood Credit Union",
+      "story": "A small business loan kept my shop alive through a hard year. Settling it frees my monthly income for my family.",
+      "documents": [
+        "Beta verification file 008: creditor statement on record, amount $450."
+      ],
+      "initials": "ET",
+      "color": "#f472b6"
+    },
+    {
+      "id": "beta-009",
+      "name": "Isabella",
+      "age": 48,
+      "city": "Rome, Italy",
+      "job": "mechanic",
+      "category": "Medical",
+      "amount_usd": 180,
+      "funded_usd": 170,
+      "creditor": "City General Hospital",
+      "story": "A hospital bill from emergency treatment is still unpaid. Clearing it means I can return for follow-up care without fear of being turned away.",
+      "documents": [
+        "Beta verification file 009: creditor statement on record, amount $180."
+      ],
+      "initials": "IS",
+      "color": "#ffb020"
+    },
+    {
+      "id": "beta-010",
+      "name": "Mateo",
+      "age": 34,
+      "city": "Mexico City, Mexico",
+      "job": "shop assistant",
+      "category": "Education",
+      "amount_usd": 720,
+      "funded_usd": 20,
+      "creditor": "City College",
+      "story": "Tuition arrears are blocking my final semester. Settling this lets me graduate and start working in my field.",
+      "documents": [
+        "Beta verification file 010: creditor statement on record, amount $720."
+      ],
+      "initials": "MA",
+      "color": "#2ee6a8"
+    },
+    {
+      "id": "beta-011",
+      "name": "Yuki",
+      "age": 45,
+      "city": "Osaka, Japan",
+      "job": "fisherman",
+      "category": "Work tools",
+      "amount_usd": 720,
+      "funded_usd": 0,
+      "creditor": "ProTools Credit",
+      "story": "The tools I need for work were bought on credit and payments fell behind. Clearing this keeps my small business running.",
+      "documents": [
+        "Beta verification file 011: creditor statement on record, amount $720."
+      ],
+      "initials": "YU",
+      "color": "#a78bfa"
+    },
+    {
+      "id": "beta-012",
+      "name": "Haruto",
+      "age": 59,
+      "city": "Nagoya, Japan",
+      "job": "farmer",
+      "category": "Small business",
+      "amount_usd": 240,
+      "funded_usd": 20,
+      "creditor": "Neighborhood Credit Union",
+      "story": "A small business loan kept my shop alive through a hard year. Settling it frees my monthly income for my family.",
+      "documents": [
+        "Beta verification file 012: creditor statement on record, amount $240."
+      ],
+      "initials": "HA",
+      "color": "#fb7185"
+    },
+    {
+      "id": "beta-013",
+      "name": "Jiwoo",
+      "age": 50,
+      "city": "Seoul, South Korea",
+      "job": "hairdresser",
+      "category": "Medical",
+      "amount_usd": 580,
+      "funded_usd": 220,
+      "creditor": "City General Hospital",
+      "story": "A hospital bill from emergency treatment is still unpaid. Clearing it means I can return for follow-up care without fear of being turned away.",
+      "documents": [
+        "Beta verification file 013: creditor statement on record, amount $580."
+      ],
+      "initials": "JI",
+      "color": "#38bdf8"
+    },
+    {
+      "id": "beta-014",
+      "name": "Minjun",
+      "age": 26,
+      "city": "Busan, South Korea",
+      "job": "security guard",
+      "category": "Education",
+      "amount_usd": 1240,
+      "funded_usd": 0,
+      "creditor": "City College",
+      "story": "Tuition arrears are blocking my final semester. Settling this lets me graduate and start working in my field.",
+      "documents": [
+        "Beta verification file 014: creditor statement on record, amount $1,240."
+      ],
+      "initials": "MI",
+      "color": "#f59e0b"
+    },
+    {
+      "id": "beta-015",
+      "name": "Priya",
+      "age": 60,
+      "city": "Mumbai, India",
+      "job": "tailor",
+      "category": "Work tools",
+      "amount_usd": 1240,
+      "funded_usd": 20,
+      "creditor": "ProTools Credit",
+      "story": "The tools I need for work were bought on credit and payments fell behind. Clearing this keeps my small business running.",
+      "documents": [
+        "Beta verification file 015: creditor statement on record, amount $1,240."
+      ],
+      "initials": "PR",
+      "color": "#34d399"
+    },
+    {
+      "id": "beta-016",
+      "name": "Arjun",
+      "age": 25,
+      "city": "Delhi, India",
+      "job": "plumber",
+      "category": "Small business",
+      "amount_usd": 720,
+      "funded_usd": 90,
+      "creditor": "Neighborhood Credit Union",
+      "story": "A small business loan kept my shop alive through a hard year. Settling it frees my monthly income for my family.",
+      "documents": [
+        "Beta verification file 016: creditor statement on record, amount $720."
+      ],
+      "initials": "AR",
+      "color": "#f472b6"
+    },
+    {
+      "id": "beta-017",
+      "name": "Fatima",
+      "age": 39,
+      "city": "Dubai, UAE",
+      "job": "baker",
+      "category": "Medical",
+      "amount_usd": 180,
+      "funded_usd": 140,
+      "creditor": "City General Hospital",
+      "story": "A hospital bill from emergency treatment is still unpaid. Clearing it means I can return for follow-up care without fear of being turned away.",
+      "documents": [
+        "Beta verification file 017: creditor statement on record, amount $180."
+      ],
+      "initials": "FA",
+      "color": "#ffb020"
+    },
+    {
+      "id": "beta-018",
+      "name": "Omar",
+      "age": 27,
+      "city": "Cairo, Egypt",
+      "job": "warehouse worker",
+      "category": "Education",
+      "amount_usd": 240,
+      "funded_usd": 220,
+      "creditor": "City College",
+      "story": "Tuition arrears are blocking my final semester. Settling this lets me graduate and start working in my field.",
+      "documents": [
+        "Beta verification file 018: creditor statement on record, amount $240."
+      ],
+      "initials": "OM",
+      "color": "#2ee6a8"
+    },
+    {
+      "id": "beta-019",
+      "name": "Zainab",
+      "age": 61,
+      "city": "Lagos, Nigeria",
+      "job": "caregiver",
+      "category": "Work tools",
+      "amount_usd": 890,
+      "funded_usd": 20,
+      "creditor": "ProTools Credit",
+      "story": "The tools I need for work were bought on credit and payments fell behind. Clearing this keeps my small business running.",
+      "documents": [
+        "Beta verification file 019: creditor statement on record, amount $890."
+      ],
+      "initials": "ZA",
+      "color": "#a78bfa"
+    },
+    {
+      "id": "beta-020",
+      "name": "Kwame",
+      "age": 43,
+      "city": "Accra, Ghana",
+      "job": "street vendor",
+      "category": "Small business",
+      "amount_usd": 720,
+      "funded_usd": 0,
+      "creditor": "Neighborhood Credit Union",
+      "story": "A small business loan kept my shop alive through a hard year. Settling it frees my monthly income for my family.",
+      "documents": [
+        "Beta verification file 020: creditor statement on record, amount $720."
+      ],
+      "initials": "KW",
+      "color": "#fb7185"
+    },
+    {
+      "id": "beta-021",
+      "name": "Amara",
+      "age": 62,
+      "city": "Nairobi, Kenya",
+      "job": "nurse",
+      "category": "Medical",
+      "amount_usd": 450,
+      "funded_usd": 140,
+      "creditor": "City General Hospital",
+      "story": "A hospital bill from emergency treatment is still unpaid. Clearing it means I can return for follow-up care without fear of being turned away.",
+      "documents": [
+        "Beta verification file 021: creditor statement on record, amount $450."
+      ],
+      "initials": "AM",
+      "color": "#38bdf8"
+    },
+    {
+      "id": "beta-022",
+      "name": "Thabo",
+      "age": 31,
+      "city": "Johannesburg, South Africa",
+      "job": "teacher",
+      "category": "Education",
+      "amount_usd": 240,
+      "funded_usd": 90,
+      "creditor": "City College",
+      "story": "Tuition arrears are blocking my final semester. Settling this lets me graduate and start working in my field.",
+      "documents": [
+        "Beta verification file 022: creditor statement on record, amount $240."
+      ],
+      "initials": "TH",
+      "color": "#f59e0b"
+    },
+    {
+      "id": "beta-023",
+      "name": "Layla",
+      "age": 31,
+      "city": "Amman, Jordan",
+      "job": "delivery rider",
+      "category": "Work tools",
+      "amount_usd": 1240,
+      "funded_usd": 140,
+      "creditor": "ProTools Credit",
+      "story": "The tools I need for work were bought on credit and payments fell behind. Clearing this keeps my small business running.",
+      "documents": [
+        "Beta verification file 023: creditor statement on record, amount $1,240."
+      ],
+      "initials": "LA",
+      "color": "#34d399"
+    },
+    {
+      "id": "beta-024",
+      "name": "Yusuf",
+      "age": 61,
+      "city": "Istanbul, Turkey",
+      "job": "electrician",
+      "category": "Small business",
+      "amount_usd": 1050,
+      "funded_usd": 50,
+      "creditor": "Neighborhood Credit Union",
+      "story": "A small business loan kept my shop alive through a hard year. Settling it frees my monthly income for my family.",
+      "documents": [
+        "Beta verification file 024: creditor statement on record, amount $1,050."
+      ],
+      "initials": "YU",
+      "color": "#f472b6"
+    },
+    {
+      "id": "beta-025",
+      "name": "Elena",
+      "age": 41,
+      "city": "Athens, Greece",
+      "job": "cook",
+      "category": "Medical",
+      "amount_usd": 1980,
+      "funded_usd": 90,
+      "creditor": "City General Hospital",
+      "story": "A hospital bill from emergency treatment is still unpaid. Clearing it means I can return for follow-up care without fear of being turned away.",
+      "documents": [
+        "Beta verification file 025: creditor statement on record, amount $1,980."
+      ],
+      "initials": "EL",
+      "color": "#ffb020"
+    },
+    {
+      "id": "beta-026",
+      "name": "Ivan",
+      "age": 41,
+      "city": "Sofia, Bulgaria",
+      "job": "bus driver",
+      "category": "Education",
+      "amount_usd": 180,
+      "funded_usd": 0,
+      "creditor": "City College",
+      "story": "Tuition arrears are blocking my final semester. Settling this lets me graduate and start working in my field.",
+      "documents": [
+        "Beta verification file 026: creditor statement on record, amount $180."
+      ],
+      "initials": "IV",
+      "color": "#2ee6a8"
+    },
+    {
+      "id": "beta-027",
+      "name": "Anya",
+      "age": 34,
+      "city": "Warsaw, Poland",
+      "job": "carpenter",
+      "category": "Work tools",
+      "amount_usd": 890,
+      "funded_usd": 20,
+      "creditor": "ProTools Credit",
+      "story": "The tools I need for work were bought on credit and payments fell behind. Clearing this keeps my small business running.",
+      "documents": [
+        "Beta verification file 027: creditor statement on record, amount $890."
+      ],
+      "initials": "AN",
+      "color": "#a78bfa"
+    },
+    {
+      "id": "beta-028",
+      "name": "Pavel",
+      "age": 34,
+      "city": "Prague, Czechia",
+      "job": "cleaner",
+      "category": "Small business",
+      "amount_usd": 1480,
+      "funded_usd": 140,
+      "creditor": "Neighborhood Credit Union",
+      "story": "A small business loan kept my shop alive through a hard year. Settling it frees my monthly income for my family.",
+      "documents": [
+        "Beta verification file 028: creditor statement on record, amount $1,480."
+      ],
+      "initials": "PA",
+      "color": "#fb7185"
+    },
+    {
+      "id": "beta-029",
+      "name": "Freya",
+      "age": 62,
+      "city": "Copenhagen, Denmark",
+      "job": "mechanic",
+      "category": "Medical",
+      "amount_usd": 1750,
+      "funded_usd": 50,
+      "creditor": "City General Hospital",
+      "story": "A hospital bill from emergency treatment is still unpaid. Clearing it means I can return for follow-up care without fear of being turned away.",
+      "documents": [
+        "Beta verification file 029: creditor statement on record, amount $1,750."
+      ],
+      "initials": "FR",
+      "color": "#38bdf8"
+    },
+    {
+      "id": "beta-030",
+      "name": "Lars",
+      "age": 29,
+      "city": "Oslo, Norway",
+      "job": "shop assistant",
+      "category": "Education",
+      "amount_usd": 1050,
+      "funded_usd": 0,
+      "creditor": "City College",
+      "story": "Tuition arrears are blocking my final semester. Settling this lets me graduate and start working in my field.",
+      "documents": [
+        "Beta verification file 030: creditor statement on record, amount $1,050."
+      ],
+      "initials": "LA",
+      "color": "#f59e0b"
+    },
+    {
+      "id": "beta-031",
+      "name": "Ingrid",
+      "age": 55,
+      "city": "Stockholm, Sweden",
+      "job": "fisherman",
+      "category": "Work tools",
+      "amount_usd": 450,
+      "funded_usd": 140,
+      "creditor": "ProTools Credit",
+      "story": "The tools I need for work were bought on credit and payments fell behind. Clearing this keeps my small business running.",
+      "documents": [
+        "Beta verification file 031: creditor statement on record, amount $450."
+      ],
+      "initials": "IN",
+      "color": "#34d399"
+    },
+    {
+      "id": "beta-032",
+      "name": "Elias",
+      "age": 48,
+      "city": "Helsinki, Finland",
+      "job": "farmer",
+      "category": "Small business",
+      "amount_usd": 580,
+      "funded_usd": 140,
+      "creditor": "Neighborhood Credit Union",
+      "story": "A small business loan kept my shop alive through a hard year. Settling it frees my monthly income for my family.",
+      "documents": [
+        "Beta verification file 032: creditor statement on record, amount $580."
+      ],
+      "initials": "EL",
+      "color": "#f472b6"
+    },
+    {
+      "id": "beta-033",
+      "name": "Chloe",
+      "age": 35,
+      "city": "Paris, France",
+      "job": "hairdresser",
+      "category": "Medical",
+      "amount_usd": 1480,
+      "funded_usd": 50,
+      "creditor": "City General Hospital",
+      "story": "A hospital bill from emergency treatment is still unpaid. Clearing it means I can return for follow-up care without fear of being turned away.",
+      "documents": [
+        "Beta verification file 033: creditor statement on record, amount $1,480."
+      ],
+      "initials": "CH",
+      "color": "#ffb020"
+    },
+    {
+      "id": "beta-034",
+      "name": "Hugo",
+      "age": 26,
+      "city": "Lyon, France",
+      "job": "security guard",
+      "category": "Education",
+      "amount_usd": 320,
+      "funded_usd": 90,
+      "creditor": "City College",
+      "story": "Tuition arrears are blocking my final semester. Settling this lets me graduate and start working in my field.",
+      "documents": [
+        "Beta verification file 034: creditor statement on record, amount $320."
+      ],
+      "initials": "HU",
+      "color": "#2ee6a8"
+    },
+    {
+      "id": "beta-035",
+      "name": "Nina",
+      "age": 30,
+      "city": "Amsterdam, Netherlands",
+      "job": "tailor",
+      "category": "Work tools",
+      "amount_usd": 180,
+      "funded_usd": 170,
+      "creditor": "ProTools Credit",
+      "story": "The tools I need for work were bought on credit and payments fell behind. Clearing this keeps my small business running.",
+      "documents": [
+        "Beta verification file 035: creditor statement on record, amount $180."
+      ],
+      "initials": "NI",
+      "color": "#a78bfa"
+    },
+    {
+      "id": "beta-036",
+      "name": "Daan",
+      "age": 48,
+      "city": "Rotterdam, Netherlands",
+      "job": "plumber",
+      "category": "Small business",
+      "amount_usd": 1750,
+      "funded_usd": 0,
+      "creditor": "Neighborhood Credit Union",
+      "story": "A small business loan kept my shop alive through a hard year. Settling it frees my monthly income for my family.",
+      "documents": [
+        "Beta verification file 036: creditor statement on record, amount $1,750."
+      ],
+      "initials": "DA",
+      "color": "#fb7185"
+    },
+    {
+      "id": "beta-037",
+      "name": "Clara",
+      "age": 45,
+      "city": "Lisbon, Portugal",
+      "job": "baker",
+      "category": "Medical",
+      "amount_usd": 1480,
+      "funded_usd": 0,
+      "creditor": "City General Hospital",
+      "story": "A hospital bill from emergency treatment is still unpaid. Clearing it means I can return for follow-up care without fear of being turned away.",
+      "documents": [
+        "Beta verification file 037: creditor statement on record, amount $1,480."
+      ],
+      "initials": "CL",
+      "color": "#38bdf8"
+    },
+    {
+      "id": "beta-038",
+      "name": "Tiago",
+      "age": 37,
+      "city": "Porto, Portugal",
+      "job": "warehouse worker",
+      "category": "Education",
+      "amount_usd": 1480,
+      "funded_usd": 50,
+      "creditor": "City College",
+      "story": "Tuition arrears are blocking my final semester. Settling this lets me graduate and start working in my field.",
+      "documents": [
+        "Beta verification file 038: creditor statement on record, amount $1,480."
+      ],
+      "initials": "TI",
+      "color": "#f59e0b"
+    },
+    {
+      "id": "beta-039",
+      "name": "Valentina",
+      "age": 28,
+      "city": "Buenos Aires, Argentina",
+      "job": "caregiver",
+      "category": "Work tools",
+      "amount_usd": 1240,
+      "funded_usd": 220,
+      "creditor": "ProTools Credit",
+      "story": "The tools I need for work were bought on credit and payments fell behind. Clearing this keeps my small business running.",
+      "documents": [
+        "Beta verification file 039: creditor statement on record, amount $1,240."
+      ],
+      "initials": "VA",
+      "color": "#34d399"
+    },
+    {
+      "id": "beta-040",
+      "name": "Diego",
+      "age": 62,
+      "city": "Santiago, Chile",
+      "job": "street vendor",
+      "category": "Small business",
+      "amount_usd": 1750,
+      "funded_usd": 90,
+      "creditor": "Neighborhood Credit Union",
+      "story": "A small business loan kept my shop alive through a hard year. Settling it frees my monthly income for my family.",
+      "documents": [
+        "Beta verification file 040: creditor statement on record, amount $1,750."
+      ],
+      "initials": "DI",
+      "color": "#f472b6"
+    },
+    {
+      "id": "beta-041",
+      "name": "Camila",
+      "age": 48,
+      "city": "Bogota, Colombia",
+      "job": "nurse",
+      "category": "Medical",
+      "amount_usd": 720,
+      "funded_usd": 0,
+      "creditor": "City General Hospital",
+      "story": "A hospital bill from emergency treatment is still unpaid. Clearing it means I can return for follow-up care without fear of being turned away.",
+      "documents": [
+        "Beta verification file 041: creditor statement on record, amount $720."
+      ],
+      "initials": "CA",
+      "color": "#ffb020"
+    },
+    {
+      "id": "beta-042",
+      "name": "Andres",
+      "age": 37,
+      "city": "Lima, Peru",
+      "job": "teacher",
+      "category": "Education",
+      "amount_usd": 320,
+      "funded_usd": 50,
+      "creditor": "City College",
+      "story": "Tuition arrears are blocking my final semester. Settling this lets me graduate and start working in my field.",
+      "documents": [
+        "Beta verification file 042: creditor statement on record, amount $320."
+      ],
+      "initials": "AN",
+      "color": "#2ee6a8"
+    },
+    {
+      "id": "beta-043",
+      "name": "Maria",
+      "age": 53,
+      "city": "Sao Paulo, Brazil",
+      "job": "delivery rider",
+      "category": "Work tools",
+      "amount_usd": 1240,
+      "funded_usd": 220,
+      "creditor": "ProTools Credit",
+      "story": "The tools I need for work were bought on credit and payments fell behind. Clearing this keeps my small business running.",
+      "documents": [
+        "Beta verification file 043: creditor statement on record, amount $1,240."
+      ],
+      "initials": "MA",
+      "color": "#a78bfa"
+    },
+    {
+      "id": "beta-044",
+      "name": "Rafael",
+      "age": 40,
+      "city": "Rio de Janeiro, Brazil",
+      "job": "electrician",
+      "category": "Small business",
+      "amount_usd": 240,
+      "funded_usd": 220,
+      "creditor": "Neighborhood Credit Union",
+      "story": "A small business loan kept my shop alive through a hard year. Settling it frees my monthly income for my family.",
+      "documents": [
+        "Beta verification file 044: creditor statement on record, amount $240."
+      ],
+      "initials": "RA",
+      "color": "#fb7185"
+    },
+    {
+      "id": "beta-045",
+      "name": "Aisha",
+      "age": 33,
+      "city": "Kuala Lumpur, Malaysia",
+      "job": "cook",
+      "category": "Medical",
+      "amount_usd": 1750,
+      "funded_usd": 90,
+      "creditor": "City General Hospital",
+      "story": "A hospital bill from emergency treatment is still unpaid. Clearing it means I can return for follow-up care without fear of being turned away.",
+      "documents": [
+        "Beta verification file 045: creditor statement on record, amount $1,750."
+      ],
+      "initials": "AI",
+      "color": "#38bdf8"
+    },
+    {
+      "id": "beta-046",
+      "name": "Daniel",
+      "age": 55,
+      "city": "Singapore, Singapore",
+      "job": "bus driver",
+      "category": "Education",
+      "amount_usd": 320,
+      "funded_usd": 20,
+      "creditor": "City College",
+      "story": "Tuition arrears are blocking my final semester. Settling this lets me graduate and start working in my field.",
+      "documents": [
+        "Beta verification file 046: creditor statement on record, amount $320."
+      ],
+      "initials": "DA",
+      "color": "#f59e0b"
+    },
+    {
+      "id": "beta-047",
+      "name": "Niran",
+      "age": 41,
+      "city": "Bangkok, Thailand",
+      "job": "carpenter",
+      "category": "Work tools",
+      "amount_usd": 1240,
+      "funded_usd": 0,
+      "creditor": "ProTools Credit",
+      "story": "The tools I need for work were bought on credit and payments fell behind. Clearing this keeps my small business running.",
+      "documents": [
+        "Beta verification file 047: creditor statement on record, amount $1,240."
+      ],
+      "initials": "NI",
+      "color": "#34d399"
+    },
+    {
+      "id": "beta-048",
+      "name": "Linh",
+      "age": 44,
+      "city": "Hanoi, Vietnam",
+      "job": "cleaner",
+      "category": "Small business",
+      "amount_usd": 1050,
+      "funded_usd": 0,
+      "creditor": "Neighborhood Credit Union",
+      "story": "A small business loan kept my shop alive through a hard year. Settling it frees my monthly income for my family.",
+      "documents": [
+        "Beta verification file 048: creditor statement on record, amount $1,050."
+      ],
+      "initials": "LI",
+      "color": "#f472b6"
+    },
+    {
+      "id": "beta-049",
+      "name": "Rosa",
+      "age": 36,
+      "city": "Manila, Philippines",
+      "job": "mechanic",
+      "category": "Medical",
+      "amount_usd": 580,
+      "funded_usd": 0,
+      "creditor": "City General Hospital",
+      "story": "A hospital bill from emergency treatment is still unpaid. Clearing it means I can return for follow-up care without fear of being turned away.",
+      "documents": [
+        "Beta verification file 049: creditor statement on record, amount $580."
+      ],
+      "initials": "RO",
+      "color": "#ffb020"
+    },
+    {
+      "id": "beta-050",
+      "name": "Jose",
+      "age": 52,
+      "city": "Cebu, Philippines",
+      "job": "shop assistant",
+      "category": "Education",
+      "amount_usd": 1480,
+      "funded_usd": 0,
+      "creditor": "City College",
+      "story": "Tuition arrears are blocking my final semester. Settling this lets me graduate and start working in my field.",
+      "documents": [
+        "Beta verification file 050: creditor statement on record, amount $1,480."
+      ],
+      "initials": "JO",
+      "color": "#2ee6a8"
+    }
+  ],
+  "richmen": [
+    {
+      "name": "Anonymous Giver \u00b7 London",
+      "initials": "AG",
+      "color": "#ffb020",
+      "donated": 16035,
+      "freed": 11
+    },
+    {
+      "name": "Crypto Whale \u00b7 Singapore",
+      "initials": "CW",
+      "color": "#2ee6a8",
+      "donated": 14352,
+      "freed": 10
+    },
+    {
+      "name": "Maya R. \u00b7 New York",
+      "initials": "MR",
+      "color": "#a78bfa",
+      "donated": 12454,
+      "freed": 8
+    },
+    {
+      "name": "Old Hartono \u00b7 Jakarta",
+      "initials": "OH",
+      "color": "#fb7185",
+      "donated": 10968,
+      "freed": 7
+    },
+    {
+      "name": "The Quiet Donor \u00b7 Zurich",
+      "initials": "TQ",
+      "color": "#38bdf8",
+      "donated": 9838,
+      "freed": 7
+    },
+    {
+      "name": "Sarah K. \u00b7 Toronto",
+      "initials": "SK",
+      "color": "#f59e0b",
+      "donated": 8724,
+      "freed": 6
+    },
+    {
+      "name": "Kenji T. \u00b7 Tokyo",
+      "initials": "KT",
+      "color": "#34d399",
+      "donated": 7514,
+      "freed": 5
+    },
+    {
+      "name": "Lena M. \u00b7 Berlin",
+      "initials": "LM",
+      "color": "#f472b6",
+      "donated": 6673,
+      "freed": 4
+    },
+    {
+      "name": "Omar A. \u00b7 Dubai",
+      "initials": "OA",
+      "color": "#ffb020",
+      "donated": 6024,
+      "freed": 4
+    },
+    {
+      "name": "Grace L. \u00b7 Sydney",
+      "initials": "GL",
+      "color": "#2ee6a8",
+      "donated": 5279,
+      "freed": 3
+    },
+    {
+      "name": "Piotr N. \u00b7 Warsaw",
+      "initials": "PN",
+      "color": "#a78bfa",
+      "donated": 4564,
+      "freed": 3
+    },
+    {
+      "name": "Ines D. \u00b7 Lisbon",
+      "initials": "ID",
+      "color": "#fb7185",
+      "donated": 4197,
+      "freed": 2
+    },
+    {
+      "name": "Marco V. \u00b7 Milan",
+      "initials": "MV",
+      "color": "#38bdf8",
+      "donated": 3552,
+      "freed": 2
+    },
+    {
+      "name": "Hana S. \u00b7 Seoul",
+      "initials": "HS",
+      "color": "#f59e0b",
+      "donated": 3195,
+      "freed": 2
+    },
+    {
+      "name": "David O. \u00b7 Lagos",
+      "initials": "DO",
+      "color": "#34d399",
+      "donated": 2876,
+      "freed": 2
+    },
+    {
+      "name": "Freya N. \u00b7 Copenhagen",
+      "initials": "FN",
+      "color": "#f472b6",
+      "donated": 2542,
+      "freed": 1
+    },
+    {
+      "name": "Carlos M. \u00b7 Madrid",
+      "initials": "CM",
+      "color": "#ffb020",
+      "donated": 2293,
+      "freed": 1
+    },
+    {
+      "name": "Anya P. \u00b7 Prague",
+      "initials": "AP",
+      "color": "#2ee6a8",
+      "donated": 2085,
+      "freed": 1
+    },
+    {
+      "name": "Tom H. \u00b7 Austin",
+      "initials": "TH",
+      "color": "#a78bfa",
+      "donated": 1833,
+      "freed": 1
+    },
+    {
+      "name": "Nadia B. \u00b7 Paris",
+      "initials": "NB",
+      "color": "#fb7185",
+      "donated": 1471,
+      "freed": 1
+    },
+    {
+      "name": "Ravi S. \u00b7 Mumbai",
+      "initials": "RS",
+      "color": "#38bdf8",
+      "donated": 1367,
+      "freed": 0
+    },
+    {
+      "name": "Elif Y. \u00b7 Istanbul",
+      "initials": "EY",
+      "color": "#f59e0b",
+      "donated": 1207,
+      "freed": 0
+    },
+    {
+      "name": "Jonas B. \u00b7 Stockholm",
+      "initials": "JB",
+      "color": "#34d399",
+      "donated": 993,
+      "freed": 0
+    },
+    {
+      "name": "Mei C. \u00b7 Taipei",
+      "initials": "MC",
+      "color": "#f472b6",
+      "donated": 1018,
+      "freed": 0
+    },
+    {
+      "name": "Lucas F. \u00b7 Amsterdam",
+      "initials": "LF",
+      "color": "#ffb020",
+      "donated": 754,
+      "freed": 0
+    },
+    {
+      "name": "Zoe W. \u00b7 Auckland",
+      "initials": "ZW",
+      "color": "#2ee6a8",
+      "donated": 937,
+      "freed": 0
+    },
+    {
+      "name": "Ibrahim D. \u00b7 Accra",
+      "initials": "ID",
+      "color": "#a78bfa",
+      "donated": 693,
+      "freed": 0
+    },
+    {
+      "name": "Clara J. \u00b7 Oslo",
+      "initials": "CJ",
+      "color": "#fb7185",
+      "donated": 619,
+      "freed": 0
+    },
+    {
+      "name": "Mateo G. \u00b7 Mexico City",
+      "initials": "MG",
+      "color": "#38bdf8",
+      "donated": 449,
+      "freed": 0
+    },
+    {
+      "name": "Yuna K. \u00b7 Busan",
+      "initials": "YK",
+      "color": "#f59e0b",
+      "donated": 428,
+      "freed": 0
+    },
+    {
+      "name": "Peter L. \u00b7 Dublin",
+      "initials": "PL",
+      "color": "#34d399",
+      "donated": 375,
+      "freed": 0
+    },
+    {
+      "name": "Sofia A. \u00b7 Athens",
+      "initials": "SA",
+      "color": "#f472b6",
+      "donated": 421,
+      "freed": 0
+    },
+    {
+      "name": "Anders E. \u00b7 Helsinki",
+      "initials": "AE",
+      "color": "#ffb020",
+      "donated": 301,
+      "freed": 0
+    },
+    {
+      "name": "Rina T. \u00b7 Kuala Lumpur",
+      "initials": "RT",
+      "color": "#2ee6a8",
+      "donated": 251,
+      "freed": 0
+    },
+    {
+      "name": "Victor C. \u00b7 Sao Paulo",
+      "initials": "VC",
+      "color": "#a78bfa",
+      "donated": 376,
+      "freed": 0
+    },
+    {
+      "name": "Amelia B. \u00b7 Chicago",
+      "initials": "AB",
+      "color": "#fb7185",
+      "donated": 218,
+      "freed": 0
+    },
+    {
+      "name": "Hassan M. \u00b7 Cairo",
+      "initials": "HM",
+      "color": "#38bdf8",
+      "donated": 423,
+      "freed": 0
+    },
+    {
+      "name": "Eva K. \u00b7 Vienna",
+      "initials": "EK",
+      "color": "#f59e0b",
+      "donated": 262,
+      "freed": 0
+    },
+    {
+      "name": "Noor F. \u00b7 Amman",
+      "initials": "NF",
+      "color": "#34d399",
+      "donated": 266,
+      "freed": 0
+    },
+    {
+      "name": "Felix R. \u00b7 Munich",
+      "initials": "FR",
+      "color": "#f472b6",
+      "donated": 357,
+      "freed": 0
+    },
+    {
+      "name": "Tara D. \u00b7 Delhi",
+      "initials": "TD",
+      "color": "#ffb020",
+      "donated": 205,
+      "freed": 0
+    },
+    {
+      "name": "Bruno S. \u00b7 Porto",
+      "initials": "BS",
+      "color": "#2ee6a8",
+      "donated": 360,
+      "freed": 0
+    },
+    {
+      "name": "Ivy Z. \u00b7 Hong Kong",
+      "initials": "IZ",
+      "color": "#a78bfa",
+      "donated": 141,
+      "freed": 0
+    },
+    {
+      "name": "Samir H. \u00b7 Beirut",
+      "initials": "SH",
+      "color": "#fb7185",
+      "donated": 357,
+      "freed": 0
+    },
+    {
+      "name": "Olga V. \u00b7 Sofia",
+      "initials": "OV",
+      "color": "#38bdf8",
+      "donated": 352,
+      "freed": 0
+    },
+    {
+      "name": "Ben A. \u00b7 Tel Aviv",
+      "initials": "BA",
+      "color": "#f59e0b",
+      "donated": 292,
+      "freed": 0
+    },
+    {
+      "name": "Marta L. \u00b7 Barcelona",
+      "initials": "ML",
+      "color": "#34d399",
+      "donated": 168,
+      "freed": 0
+    },
+    {
+      "name": "Chris P. \u00b7 Vancouver",
+      "initials": "CP",
+      "color": "#f472b6",
+      "donated": 281,
+      "freed": 0
+    },
+    {
+      "name": "Aiko N. \u00b7 Osaka",
+      "initials": "AN",
+      "color": "#ffb020",
+      "donated": 242,
+      "freed": 0
+    },
+    {
+      "name": "Liam O. \u00b7 Melbourne",
+      "initials": "LO",
+      "color": "#2ee6a8",
+      "donated": 127,
+      "freed": 0
+    }
+  ],
+  "verification": {
+    "applications": [
+      {
+        "id": "beta-001",
+        "verdict": "verified",
+        "trust_score": 76,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-002",
+        "verdict": "verified",
+        "trust_score": 80,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-003",
+        "verdict": "verified",
+        "trust_score": 93,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-004",
+        "verdict": "verified",
+        "trust_score": 77,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-005",
+        "verdict": "verified",
+        "trust_score": 83,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-006",
+        "verdict": "verified",
+        "trust_score": 93,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-007",
+        "verdict": "verified",
+        "trust_score": 93,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-008",
+        "verdict": "verified",
+        "trust_score": 94,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-009",
+        "verdict": "verified",
+        "trust_score": 81,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-010",
+        "verdict": "verified",
+        "trust_score": 80,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-011",
+        "verdict": "verified",
+        "trust_score": 78,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-012",
+        "verdict": "verified",
+        "trust_score": 87,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-013",
+        "verdict": "verified",
+        "trust_score": 77,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-014",
+        "verdict": "verified",
+        "trust_score": 88,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-015",
+        "verdict": "verified",
+        "trust_score": 96,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-016",
+        "verdict": "verified",
+        "trust_score": 82,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-017",
+        "verdict": "verified",
+        "trust_score": 83,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-018",
+        "verdict": "verified",
+        "trust_score": 83,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-019",
+        "verdict": "verified",
+        "trust_score": 90,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-020",
+        "verdict": "verified",
+        "trust_score": 87,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-021",
+        "verdict": "verified",
+        "trust_score": 84,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-022",
+        "verdict": "verified",
+        "trust_score": 96,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-023",
+        "verdict": "verified",
+        "trust_score": 83,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-024",
+        "verdict": "verified",
+        "trust_score": 84,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-025",
+        "verdict": "verified",
+        "trust_score": 83,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-026",
+        "verdict": "verified",
+        "trust_score": 77,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-027",
+        "verdict": "verified",
+        "trust_score": 78,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-028",
+        "verdict": "verified",
+        "trust_score": 86,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-029",
+        "verdict": "verified",
+        "trust_score": 88,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-030",
+        "verdict": "verified",
+        "trust_score": 84,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-031",
+        "verdict": "verified",
+        "trust_score": 93,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-032",
+        "verdict": "verified",
+        "trust_score": 94,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-033",
+        "verdict": "verified",
+        "trust_score": 87,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-034",
+        "verdict": "verified",
+        "trust_score": 91,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-035",
+        "verdict": "verified",
+        "trust_score": 79,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-036",
+        "verdict": "verified",
+        "trust_score": 97,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-037",
+        "verdict": "verified",
+        "trust_score": 88,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-038",
+        "verdict": "verified",
+        "trust_score": 92,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-039",
+        "verdict": "verified",
+        "trust_score": 76,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-040",
+        "verdict": "verified",
+        "trust_score": 84,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-041",
+        "verdict": "verified",
+        "trust_score": 85,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-042",
+        "verdict": "verified",
+        "trust_score": 76,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-043",
+        "verdict": "verified",
+        "trust_score": 81,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-044",
+        "verdict": "verified",
+        "trust_score": 96,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-045",
+        "verdict": "verified",
+        "trust_score": 95,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-046",
+        "verdict": "verified",
+        "trust_score": 81,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-047",
+        "verdict": "verified",
+        "trust_score": 95,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-048",
+        "verdict": "verified",
+        "trust_score": 79,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-049",
+        "verdict": "verified",
+        "trust_score": 77,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      },
+      {
+        "id": "beta-050",
+        "verdict": "verified",
+        "trust_score": 78,
+        "reasons": [
+          "Beta dataset: simulated verification for product testing."
+        ]
+      }
+    ],
+    "cross_application_findings": [],
+    "summary": "Beta mode: 50 Debtman profiles with simulated trust scores for product testing. The original Savant verification run covered the first 9-profile demo set."
+  }
+}
